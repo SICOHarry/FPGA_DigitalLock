@@ -1,0 +1,36 @@
+
+*** Running vivado
+    with args -log Top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source Top.tcl
+
+
+****** Vivado v2017.4 (64-bit)
+  **** SW Build 2086221 on Fri Dec 15 20:55:39 MST 2017
+  **** IP Build 2085800 on Fri Dec 15 22:25:07 MST 2017
+    ** Copyright 1986-2017 Xilinx, Inc. All Rights Reserved.
+
+source Top.tcl -notrace
+Command: synth_design -top Top -part xc7a35tcpg236-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: Launching helper process for spawning children vivado processes
+INFO: Helper process launched with PID 10856 
+WARNING: [Synth 8-2611] redeclaration of ansi port seg is not allowed [C:/project/FPGA/project_Final/Digital_Lock/Digital_Lock.srcs/sources_1/new/Top.v:41]
+WARNING: [Synth 8-2611] redeclaration of ansi port an is not allowed [C:/project/FPGA/project_Final/Digital_Lock/Digital_Lock.srcs/sources_1/new/Top.v:42]
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 351.965 ; gain = 111.332
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'Top' [C:/project/FPGA/project_Final/Digital_Lock/Digital_Lock.srcs/sources_1/new/Top.v:23]
+INFO: [Synth 8-638] synthesizing module 'Password' [C:/project/FPGA/project_Final/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:23]
+ERROR: [Synth 8-439] module 'shake' not found [C:/project/FPGA/project_Final/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:58]
+ERROR: [Synth 8-285] failed synthesizing module 'Password' [C:/project/FPGA/project_Final/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:23]
+ERROR: [Synth 8-285] failed synthesizing module 'Top' [C:/project/FPGA/project_Final/Digital_Lock/Digital_Lock.srcs/sources_1/new/Top.v:23]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 382.094 ; gain = 141.461
+---------------------------------------------------------------------------------
+RTL Elaboration failed
+INFO: [Common 17-83] Releasing license: Synthesis
+4 Infos, 2 Warnings, 0 Critical Warnings and 4 Errors encountered.
+synth_design failed
+ERROR: [Common 17-69] Command failed: Synthesis failed - please see the console or run log file for details
+INFO: [Common 17-206] Exiting Vivado at Mon Jun  2 15:16:23 2025...
