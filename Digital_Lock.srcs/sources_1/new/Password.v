@@ -54,13 +54,13 @@ module Password(
     //     .timeout(timeout)
     // );
 
-    //例化模块
-    shake shake1(		
-    	.clk   (clk),		  
-    	.rst   (rst),    
-    	.key   (enter),      
-    	.shape (shape)
-    );
+    // //例化模块
+    // shake shake1(		
+    // 	.clk   (clk),		  
+    // 	.rst   (rst),    
+    // 	.key   (enter),      
+    // 	.shape (shape)
+    // );
 
     // initial begin                   // 默认密码1234
     //     stored_pwd[0] = 4'd1;

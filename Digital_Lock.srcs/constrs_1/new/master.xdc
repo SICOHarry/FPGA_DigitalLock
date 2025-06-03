@@ -39,10 +39,13 @@ set_property PACKAGE_PIN W13 [get_ports {key_in[7]}]
 set_property PACKAGE_PIN V2 [get_ports {key_in[8]}]
 set_property PACKAGE_PIN T3 [get_ports {key_in[9]}]
 set_property IOSTANDARD LVCMOS33 [get_ports rst]
-set_property PACKAGE_PIN U18 [get_ports enter]
-set_property PACKAGE_PIN U17 [get_ports rst]
+set_property PACKAGE_PIN R2 [get_ports rst]
 set_property PACKAGE_PIN V4 [get_ports {an[2]}]
 set_property PACKAGE_PIN W4 [get_ports {an[3]}]
 set_property PACKAGE_PIN W5 [get_ports clk]
 set_property IOSTANDARD LVCMOS33 [get_ports clk]
+
+
 set_property IOSTANDARD LVCMOS33 [get_ports enter]
+set_property PACKAGE_PIN U18 [get_ports enter]
+
