@@ -46,7 +46,8 @@ module SegScanDisplay(
     // assign          digit1 = 4'b0000;
     // assign          digit2 = 4'b0000;
     // assign          digit3 = 4'b0000;
-  reg o_flag=1'b0; //熄灭标志
+    // reg o_flag=1'b0; //熄灭标志
+
     always @(posedge clk or negedge rst) begin // 分频计数器 10MHz
         if (!rst) begin
             clk_cnt <= 4'b0;
@@ -76,26 +77,35 @@ module SegScanDisplay(
         if (!rst) begin
             cnt_1ms <= 17'b0;               // 复位时清零
             flag_1ms <= 1'b0;               // 复位时清零
-            o_flag = 1'b0;
         end
-        else if (cnt_1ms < MAX_NUM - 1'b1) begin
-            cnt_1ms <= cnt_1ms + 1'b1;      // 计数器递增
-            flag_1ms <= ~flag_1ms;               // 标志位清零
-            o_flag<=o_flag;
-        end
-        else if (cnt_1ms == MAX_NUM - 17'd2 && !flag_1ms) begin
-                    o_flag = 1'b1;
-        end
-        else if (cnt_1ms == 1'b1 && flag_1ms ) begin
-                    o_flag = 1'b0;
-                end
         else begin
-            cnt_1ms <= 17'b0;               // 计数器清零
-            flag_1ms <= flag_1ms;               // 标志位置位，表示已计数到1ms
-            o_flag<=o_flag;
+            if (cnt_1ms < MAX_NUM - 1'b1) begin
+                cnt_1ms <= cnt_1ms + 1'b1;      // 计数器递增
+                flag_1ms <= flag_1ms;               // 标志位清零
+            end
+            else begin
+                cnt_1ms <= 17'b0;               // 计数器清零
+                flag_1ms <= ~flag_1ms;               // 标志位置位，表示已计数到1ms
+            end
         end
     end
-
+    
+    // always @(posedge drive_clock or negedge rst) begin // 熄灭标志
+    //     if (!rst) begin
+    //         o_flag = 1'b0;
+    //     end
+    //     else begin
+    //         if (cnt_1ms == MAX_NUM - 17'd2 && !flag_1ms) begin
+    //                     o_flag = 1'b1;
+    //         end
+    //         else if (cnt_1ms == 1'b1 && flag_1ms ) begin
+    //                     o_flag = 1'b0;
+    //                 end
+    //         else begin
+    //             o_flag<=o_flag;
+    //         end
+    //     end
+    // end
 
 
 
@@ -107,39 +117,29 @@ module SegScanDisplay(
         end
         else begin
             if (enable) begin
-                // if (flag_1ms) begin
-
-                    case (an)
-                        4'b1110: begin
-                            current_digit <= num[7:4]; // 显示第0位数字
-                            an <= 4'b1101;           // 选择下一个数码管
-                        end
-                        4'b1101: begin
-                            current_digit <= num[11:8]; // 显示第1位数字
-                            an <= 4'b1011;           // 选择下一个数码管
-                        end
-                        4'b1011: begin
-                            current_digit <= num[15:12]; // 显示第2位数字
-                            an <= 4'b0111;           // 选择下一个数码管
-                        end
-                        4'b0111: begin
-                            current_digit <= num[3:0]; // 显示第3位数字
-                            an <= 4'b1110;           // 回到第一个数码管
-                        end
-                        default: begin
-                            an <= 4'b1110;           // 默认选择第一个数码管
-                            current_digit <= num[3:0]; // 显示第1位数字
-                        end
-                    endcase
- 
-
-            
+                case (an)
+                    4'b1110: begin
+                        current_digit <= num[7:4]; // 显示第1位数字
+                        an <= 4'b1101;           // 选择下一个数码管
+                    end
+                    4'b1101: begin
+                        current_digit <= num[11:8]; // 显示第2位数字
+                        an <= 4'b1011;           // 选择下一个数码管
+                    end
+                    4'b1011: begin
+                        current_digit <= num[15:12]; // 显示第3位数字
+                        an <= 4'b0111;           // 选择下一个数码管
+                    end
+                    4'b0111: begin
+                        current_digit <= num[3:0]; // 显示第0位数字
+                        an <= 4'b1110;           // 回到第一个数码管
+                    end
+                    default: begin
+                        an <= 4'b1110;           // 默认选择第一个数码管
+                        current_digit <= num[3:0]; // 显示第0位数字
+                    end
+                endcase
             end
-            else begin
-
-
-            end
-            
         end
     end
 
@@ -148,33 +148,33 @@ module SegScanDisplay(
         //     seg <= 7'b1111111;               // 复位时关闭所有段选
         // end
         // else begin
-       if(o_flag) begin
-            seg <= 7'b1111111;    
-       end
-       else begin
+    //    if(o_flag) begin
+    //         seg <= 7'b1111111;    
+    //    end
+    //    else begin
             case (current_digit)             // 根据当前数字选择段选
-                4'b0000: seg <= 7'b1000000;      // 显示0
-                4'b0001: seg <= 7'b1111001;      // 显示1
-                4'b0010: seg <= 7'b0100100;      // 显示2
-                4'b0011: seg <= 7'b0110000;      // 显示3
-                4'b0100: seg <= 7'b0011001;      // 显示4
-                4'b0101: seg <= 7'b0010010;      // 显示5
-                4'b0110: seg <= 7'b0000010;      // 显示6
-                4'b0111: seg <= 7'b1111000;      // 显示7
-                4'b1000: seg <= 7'b0000000;      // 显示8
-                4'b1001: seg <= 7'b0010000;      // 显示9
-                4'b1010: seg <= 7'b1111111;     // 禁用时清除当前数字
-                4'b1011: seg <= 7'b0111111;     // 显示-
+                4'd0: seg <= 7'b1000000;      // 显示0
+                4'd1: seg <= 7'b1111001;      // 显示1
+                4'd2: seg <= 7'b0100100;      // 显示2
+                4'd3: seg <= 7'b0110000;      // 显示3
+                4'd4: seg <= 7'b0011001;      // 显示4
+                4'd5: seg <= 7'b0010010;      // 显示5
+                4'd6: seg <= 7'b0000010;      // 显示6
+                4'd7: seg <= 7'b1111000;      // 显示7
+                4'd8: seg <= 7'b0000000;      // 显示8
+                4'd9: seg <= 7'b0010000;      // 显示9
+                4'd10: seg <= 7'b1111111;     // 禁用时清除当前数字
+                4'd11: seg <= 7'b0111111;     // 显示-
                 default: seg <= 7'b0111111;   // 无效输入，显示空白
             endcase
-        end
+        // end
     end
 
 ila_0 your_instance_name (
 	.clk(clk), // input wire clk
 
 
-	.probe0(o_flag), // input wire [0:0]  probe0  
+	.probe0(rst), // input wire [0:0]  probe0  
 	.probe1(drive_clock), // input wire [0:0]  probe1 
 	.probe2(flag_1ms), // input wire [0:0]  probe2 
 	.probe3(an), // input wire [3:0]  probe3 

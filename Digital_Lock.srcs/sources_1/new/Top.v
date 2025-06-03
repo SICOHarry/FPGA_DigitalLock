@@ -89,10 +89,10 @@ module Top(
     );
 
     always @(posedge clk) begin
-        digit0 <= 4'b0001;
-        digit1 <= 4'b0010;
-        digit2 <= 4'b0011;
-        digit3 <= 4'b0100;
+        digit0 <= 4'd0;
+        digit1 <= 4'd7;
+        digit2 <= 4'd2;
+        digit3 <= 4'd1;
     end    
     
 

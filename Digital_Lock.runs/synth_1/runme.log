@@ -14,20 +14,19 @@ Starting synth_design
 Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
 INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
 INFO: Launching helper process for spawning children vivado processes
-INFO: Helper process launched with PID 32668 
+INFO: Helper process launched with PID 30504 
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 381.891 ; gain = 101.809
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 382.781 ; gain = 103.203
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-638] synthesizing module 'Top' [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Top.v:23]
 INFO: [Synth 8-638] synthesizing module 'SegScanDisplay' [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/SegScanDisplay.v:23]
 	Parameter CLK_DIV bound to: 4'b1010 
 	Parameter MAX_NUM bound to: 17'b00010011100010000 
 WARNING: [Synth 8-4446] all outputs are unconnected for this instance and logic may be removed [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/SegScanDisplay.v:173]
-INFO: [Synth 8-638] synthesizing module 'ila_0' [D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/.Xil/Vivado-21596-LAPTOP-22IM9O6E/realtime/ila_0_stub.v:6]
-INFO: [Synth 8-256] done synthesizing module 'ila_0' (1#1) [D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/.Xil/Vivado-21596-LAPTOP-22IM9O6E/realtime/ila_0_stub.v:6]
+INFO: [Synth 8-638] synthesizing module 'ila_0' [D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/.Xil/Vivado-31940-LAPTOP-22IM9O6E/realtime/ila_0_stub.v:6]
+INFO: [Synth 8-256] done synthesizing module 'ila_0' (1#1) [D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/.Xil/Vivado-31940-LAPTOP-22IM9O6E/realtime/ila_0_stub.v:6]
 INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'your_instance_name'. This will prevent further optimization [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/SegScanDisplay.v:173]
-WARNING: [Synth 8-5788] Register o_flag_reg in module SegScanDisplay is has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/SegScanDisplay.v:79]
-WARNING: [Synth 8-5788] Register current_digit_reg in module SegScanDisplay is has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/SegScanDisplay.v:114]
+WARNING: [Synth 8-5788] Register current_digit_reg in module SegScanDisplay is has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/SegScanDisplay.v:122]
 INFO: [Synth 8-256] done synthesizing module 'SegScanDisplay' (2#1) [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/SegScanDisplay.v:23]
 INFO: [Synth 8-256] done synthesizing module 'Top' (3#1) [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Top.v:23]
 WARNING: [Synth 8-3331] design Top has unconnected port key_in[9]
@@ -42,7 +41,7 @@ WARNING: [Synth 8-3331] design Top has unconnected port key_in[1]
 WARNING: [Synth 8-3331] design Top has unconnected port key_in[0]
 WARNING: [Synth 8-3331] design Top has unconnected port enter
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 433.680 ; gain = 153.598
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 434.652 ; gain = 155.074
 ---------------------------------------------------------------------------------
 
 Report Check Netlist: 
@@ -52,15 +51,15 @@ Report Check Netlist:
 |1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
 +------+------------------+-------+---------+-------+------------------+
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 433.680 ; gain = 153.598
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 434.652 ; gain = 155.074
 ---------------------------------------------------------------------------------
 INFO: [Device 21-403] Loading part xc7a35tcpg236-1
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
-Parsing XDC File [D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/.Xil/Vivado-21596-LAPTOP-22IM9O6E/dcp1/ila_0_in_context.xdc] for cell 'display_inst/your_instance_name'
-Finished Parsing XDC File [D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/.Xil/Vivado-21596-LAPTOP-22IM9O6E/dcp1/ila_0_in_context.xdc] for cell 'display_inst/your_instance_name'
+Parsing XDC File [D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/.Xil/Vivado-31940-LAPTOP-22IM9O6E/dcp1/ila_0_in_context.xdc] for cell 'display_inst/your_instance_name'
+Finished Parsing XDC File [D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/.Xil/Vivado-31940-LAPTOP-22IM9O6E/dcp1/ila_0_in_context.xdc] for cell 'display_inst/your_instance_name'
 Parsing XDC File [D:/FPGA/Digital_Lock/Digital_Lock.srcs/constrs_1/new/master.xdc]
 Finished Parsing XDC File [D:/FPGA/Digital_Lock/Digital_Lock.srcs/constrs_1/new/master.xdc]
 INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [D:/FPGA/Digital_Lock/Digital_Lock.srcs/constrs_1/new/master.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/Top_propImpl.xdc].
@@ -70,28 +69,28 @@ Completed Processing XDC Constraints
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 755.992 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 757.066 ; gain = 0.000
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 755.992 ; gain = 475.910
+Finished Constraint Validation : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 757.066 ; gain = 477.488
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a35tcpg236-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 755.992 ; gain = 475.910
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 757.066 ; gain = 477.488
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 Applied set_property DONT_TOUCH = true for display_inst/your_instance_name. (constraint file  auto generated constraint, line ).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 755.992 ; gain = 475.910
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 757.066 ; gain = 477.488
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-5544] ROM "drive_clock" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
 INFO: [Synth 8-5544] ROM "an" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 755.992 ; gain = 475.910
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 757.066 ; gain = 477.488
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -110,14 +109,14 @@ Detailed RTL Component Info :
 	               17 Bit    Registers := 1     
 	               16 Bit    Registers := 1     
 	                4 Bit    Registers := 7     
-	                1 Bit    Registers := 3     
+	                1 Bit    Registers := 2     
 +---Muxes : 
 	   2 Input     14 Bit        Muxes := 1     
 	   2 Input      4 Bit        Muxes := 3     
 	   5 Input      4 Bit        Muxes := 1     
 	   4 Input      4 Bit        Muxes := 1     
 	   5 Input      2 Bit        Muxes := 1     
-	   2 Input      1 Bit        Muxes := 10    
+	   2 Input      1 Bit        Muxes := 2     
 ---------------------------------------------------------------------------------
 Finished RTL Component Statistics 
 ---------------------------------------------------------------------------------
@@ -138,14 +137,14 @@ Detailed RTL Component Info :
 	               17 Bit    Registers := 1     
 	               16 Bit    Registers := 1     
 	                4 Bit    Registers := 3     
-	                1 Bit    Registers := 3     
+	                1 Bit    Registers := 2     
 +---Muxes : 
 	   2 Input     14 Bit        Muxes := 1     
 	   2 Input      4 Bit        Muxes := 3     
 	   5 Input      4 Bit        Muxes := 1     
 	   4 Input      4 Bit        Muxes := 1     
 	   5 Input      2 Bit        Muxes := 1     
-	   2 Input      1 Bit        Muxes := 10    
+	   2 Input      1 Bit        Muxes := 2     
 ---------------------------------------------------------------------------------
 Finished RTL Hierarchical Component Statistics
 ---------------------------------------------------------------------------------
@@ -172,30 +171,30 @@ WARNING: [Synth 8-3331] design Top has unconnected port key_in[2]
 WARNING: [Synth 8-3331] design Top has unconnected port key_in[1]
 WARNING: [Synth 8-3331] design Top has unconnected port key_in[0]
 WARNING: [Synth 8-3331] design Top has unconnected port enter
-INFO: [Synth 8-3886] merging instance 'digit3_reg[0]' (FD) to 'digit2_reg[3]'
+INFO: [Synth 8-3886] merging instance 'digit3_reg[0]' (FD) to 'digit2_reg[1]'
 INFO: [Synth 8-3886] merging instance 'digit3_reg[1]' (FD) to 'digit2_reg[3]'
-INFO: [Synth 8-3886] merging instance 'digit3_reg[2]' (FD) to 'digit2_reg[1]'
+INFO: [Synth 8-3886] merging instance 'digit3_reg[2]' (FD) to 'digit2_reg[3]'
 INFO: [Synth 8-3886] merging instance 'digit3_reg[3]' (FD) to 'digit2_reg[3]'
-INFO: [Synth 8-3886] merging instance 'digit2_reg[0]' (FD) to 'digit2_reg[1]'
-INFO: [Synth 8-3886] merging instance 'digit2_reg[1]' (FD) to 'digit0_reg[0]'
+INFO: [Synth 8-3886] merging instance 'digit2_reg[0]' (FD) to 'digit2_reg[3]'
+INFO: [Synth 8-3886] merging instance 'digit2_reg[1]' (FD) to 'digit1_reg[0]'
 INFO: [Synth 8-3886] merging instance 'digit2_reg[2]' (FD) to 'digit2_reg[3]'
 INFO: [Synth 8-3886] merging instance 'digit2_reg[3]' (FD) to 'digit0_reg[3]'
-INFO: [Synth 8-3886] merging instance 'digit1_reg[0]' (FD) to 'digit0_reg[3]'
-INFO: [Synth 8-3886] merging instance 'digit1_reg[1]' (FD) to 'digit0_reg[0]'
-INFO: [Synth 8-3886] merging instance 'digit1_reg[2]' (FD) to 'digit0_reg[3]'
+INFO: [Synth 8-3886] merging instance 'digit1_reg[0]' (FD) to 'digit1_reg[1]'
+INFO: [Synth 8-3886] merging instance 'digit1_reg[1]' (FD) to 'digit1_reg[2]'
+INFO: [Synth 8-3333] propagating constant 1 across sequential element (\digit1_reg[2] )
 INFO: [Synth 8-3886] merging instance 'digit1_reg[3]' (FD) to 'digit0_reg[3]'
-INFO: [Synth 8-3333] propagating constant 1 across sequential element (\digit0_reg[0] )
+INFO: [Synth 8-3886] merging instance 'digit0_reg[0]' (FD) to 'digit0_reg[3]'
 INFO: [Synth 8-3886] merging instance 'digit0_reg[1]' (FD) to 'digit0_reg[3]'
 INFO: [Synth 8-3886] merging instance 'digit0_reg[2]' (FD) to 'digit0_reg[3]'
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (\digit0_reg[3] )
-WARNING: [Synth 8-3332] Sequential element (digit0_reg[0]) is unused and will be removed from module Top.
 WARNING: [Synth 8-3332] Sequential element (digit0_reg[3]) is unused and will be removed from module Top.
-INFO: [Synth 8-3886] merging instance 'display_inst/cnt_1ms_reg[14]' (FDCE) to 'display_inst/cnt_1ms_reg[16]'
-INFO: [Synth 8-3886] merging instance 'display_inst/cnt_1ms_reg[16]' (FDCE) to 'display_inst/cnt_1ms_reg[15]'
+WARNING: [Synth 8-3332] Sequential element (digit1_reg[2]) is unused and will be removed from module Top.
+INFO: [Synth 8-3886] merging instance 'display_inst/cnt_1ms_reg[14]' (FDC) to 'display_inst/cnt_1ms_reg[15]'
+INFO: [Synth 8-3886] merging instance 'display_inst/cnt_1ms_reg[16]' (FDC) to 'display_inst/cnt_1ms_reg[15]'
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (display_inst/\cnt_1ms_reg[15] )
 WARNING: [Synth 8-3332] Sequential element (cnt_1ms_reg[15]) is unused and will be removed from module SegScanDisplay.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:09 ; elapsed = 00:00:11 . Memory (MB): peak = 755.992 ; gain = 475.910
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 757.066 ; gain = 477.488
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -207,13 +206,13 @@ Report RTL Partitions:
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 755.992 ; gain = 475.910
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 757.066 ; gain = 477.488
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 755.992 ; gain = 475.910
+Finished Timing Optimization : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 757.066 ; gain = 477.488
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -224,10 +223,8 @@ Report RTL Partitions:
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
-WARNING: [Synth 8-3332] Sequential element (o_flag_reg_LDC) is unused and will be removed from module SegScanDisplay.
-WARNING: [Synth 8-3332] Sequential element (o_flag_reg_P) is unused and will be removed from module SegScanDisplay.
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 773.273 ; gain = 493.191
+Finished Technology Mapping : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 771.770 ; gain = 492.191
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -250,10 +247,10 @@ Start Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
-WARNING: [Synth 8-5396] Clock pin C has keep related attribute (keep/mark_debug/dont_touch) which could create extra logic on its net [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/SegScanDisplay.v:79]
-WARNING: [Synth 8-5396] Clock pin C has keep related attribute (keep/mark_debug/dont_touch) which could create extra logic on its net [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/SegScanDisplay.v:114]
+WARNING: [Synth 8-5396] Clock pin C has keep related attribute (keep/mark_debug/dont_touch) which could create extra logic on its net [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/SegScanDisplay.v:69]
+WARNING: [Synth 8-5396] Clock pin C has keep related attribute (keep/mark_debug/dont_touch) which could create extra logic on its net [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/SegScanDisplay.v:122]
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:13 ; elapsed = 00:00:15 . Memory (MB): peak = 773.273 ; gain = 493.191
+Finished IO Insertion : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 771.770 ; gain = 492.191
 ---------------------------------------------------------------------------------
 
 Report Check Netlist: 
@@ -266,7 +263,7 @@ Report Check Netlist:
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:13 ; elapsed = 00:00:15 . Memory (MB): peak = 773.273 ; gain = 493.191
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 771.770 ; gain = 492.191
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -278,25 +275,25 @@ Report RTL Partitions:
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:13 ; elapsed = 00:00:15 . Memory (MB): peak = 773.273 ; gain = 493.191
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 771.770 ; gain = 492.191
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:13 ; elapsed = 00:00:15 . Memory (MB): peak = 773.273 ; gain = 493.191
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 771.770 ; gain = 492.191
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:13 ; elapsed = 00:00:15 . Memory (MB): peak = 773.273 ; gain = 493.191
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 771.770 ; gain = 492.191
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:13 ; elapsed = 00:00:15 . Memory (MB): peak = 773.273 ; gain = 493.191
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 771.770 ; gain = 492.191
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -321,10 +318,10 @@ Report Cell Usage:
 |6     |LUT3   |     5|
 |7     |LUT4   |    18|
 |8     |LUT6   |     6|
-|9     |FDCE   |    41|
+|9     |FDCE   |    39|
 |10    |FDCPE  |     4|
 |11    |FDPE   |     9|
-|12    |FDS_1  |     7|
+|12    |FD_1   |     7|
 |13    |LDC    |     4|
 |14    |IBUF   |     2|
 |15    |OBUF   |    11|
@@ -334,15 +331,15 @@ Report Instance Areas:
 +------+---------------+---------------+------+
 |      |Instance       |Module         |Cells |
 +------+---------------+---------------+------+
-|1     |top            |               |   137|
-|2     |  display_inst |SegScanDisplay |   123|
+|1     |top            |               |   135|
+|2     |  display_inst |SegScanDisplay |   121|
 +------+---------------+---------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:13 ; elapsed = 00:00:15 . Memory (MB): peak = 773.273 ; gain = 493.191
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 771.770 ; gain = 492.191
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 18 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:07 ; elapsed = 00:00:11 . Memory (MB): peak = 773.273 ; gain = 170.879
-Synthesis Optimization Complete : Time (s): cpu = 00:00:13 ; elapsed = 00:00:15 . Memory (MB): peak = 773.273 ; gain = 493.191
+Synthesis finished with 0 errors, 0 critical warnings and 16 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:07 ; elapsed = 00:00:11 . Memory (MB): peak = 771.770 ; gain = 169.777
+Synthesis Optimization Complete : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 771.770 ; gain = 492.191
 INFO: [Project 1-571] Translating synthesized netlist
 INFO: [Netlist 29-17] Analyzing 21 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
@@ -351,16 +348,16 @@ INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 15 instances were transformed.
   FDCPE => FDCPE (FDCE, FDPE, LUT3, LDCE, VCC): 4 instances
-  FDS_1 => FDSE (inverted pins: C): 7 instances
+  FD_1 => FDRE (inverted pins: C): 7 instances
   LDC => LDCE: 4 instances
 
 INFO: [Common 17-83] Releasing license: Synthesis
-40 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+40 Infos, 29 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:15 ; elapsed = 00:00:18 . Memory (MB): peak = 776.504 ; gain = 497.348
+synth_design: Time (s): cpu = 00:00:15 ; elapsed = 00:00:17 . Memory (MB): peak = 771.770 ; gain = 492.863
 INFO: [Common 17-600] The following parameters have non-default value.
 tcl.collectionResultDisplayLimit
 INFO: [Common 17-1381] The checkpoint 'D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/Top.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file Top_utilization_synth.rpt -pb Top_utilization_synth.pb
-report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.011 . Memory (MB): peak = 776.504 ; gain = 0.000
-INFO: [Common 17-206] Exiting Vivado at Tue Jun  3 20:01:47 2025...
+report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.011 . Memory (MB): peak = 771.770 ; gain = 0.000
+INFO: [Common 17-206] Exiting Vivado at Tue Jun  3 20:28:41 2025...
