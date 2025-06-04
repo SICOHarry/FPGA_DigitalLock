@@ -40,12 +40,10 @@ module Password(
     reg [3:0]       clk_cnt = 4'b0;         // 分频计数器，用于降低刷新频率
     reg             drive_clock;            // 用于驱动数码管的时钟
 
-    wire            shape;                  // 消抖信号 // 接受下级模块输出的信号一般用wire
+    wire            entershape;                  // 消抖信号 // 接受下级模块输出的信号一般用wire
     wire [9:0]      keyshape;
     reg [9:0]       keyshape_up_buf;        // 按键输入缓冲
     reg [9:0]       keyshape_down_buf;      // 按键输入缓冲
-    // reg [9:0]       keyshape_up_edge;       // 按键上升沿
-    // reg [9:0]       keyshape_down_edge;     // 按键下降沿
 
     // reg [3:0] stored_pwd [3:0];     // 储存密码 默认1234
     reg [3:0]       input_buf [3:0];      // 输入密码
@@ -76,14 +74,14 @@ module Password(
 
     //例化模块
     DeShake shake1(		
-        .drive_clock (drive_clock),
-        .rst   (rst),    
-        .key   (enter),
+        .drive_clock    (drive_clock),
+        .rst            (rst),
+        .key            (enter),
 
-        .shape (shape)
+        .shape          (entershape)
     );
 
-    KeyInput keyinput1(
+    KeyInput key_num_input(
         .clk            (clk),
         .rst            (rst),
         .key_in         (key_in),           // 密码输入0-9
@@ -91,12 +89,12 @@ module Password(
         .shape          (keyshape)          // 消抖信号
     );
 
-    // initial begin                   // 默认密码1234
+    // initial begin                        // 默认密码1234
     //     stored_pwd[0] = 4'd1;
     //     stored_pwd[1] = 4'd2;
     //     stored_pwd[2] = 4'd3;
     //     stored_pwd[3] = 4'd4;
-    //     locked = 0;                 // 未锁定
+    //     locked = 0;                      // 未锁定
     // end
 
     always @(posedge drive_clock or negedge rst) begin                      // 按键上升沿激活
@@ -105,6 +103,7 @@ module Password(
             digit_now <= 4'd15; // 复位时清空当前位数
         end 
         else begin
+            digit_now <= digit_now;
             keyshape_up_buf <= keyshape; // 更新按键缓冲
             case (keyshape & ~keyshape_up_buf)        // 检测哪个按键是上升沿
                 10'b0000000001: digit_now <= 4'd0;  // 输入0
@@ -117,6 +116,7 @@ module Password(
                 10'b0010000000: digit_now <= 4'd7;  // 输入7
                 10'b0100000000: digit_now <= 4'd8;  // 输入8
                 10'b1000000000: digit_now <= 4'd9;  // 输入9
+                10'b0000000000: digit_now <= digit_now;    // 保持
                 default: digit_now <= 4'd15;        // 无效输入，显示-
             endcase
         end
@@ -213,37 +213,15 @@ module Password(
         // lock_system <= locked;
     end
 
-    always @(posedge shape or negedge rst) begin // 确认按钮松开或复位上升沿激活
-        if (!rst) begin
-            digit_now <= 4'd15; // 复位时清空当前位数
-        end 
-        else begin
-            if (shape) begin
-                case (key_in)
-                    10'b0000000001: digit_now <= 4'd0;  // 输入0
-                    10'b0000000010: digit_now <= 4'd1;  // 输入1
-                    10'b0000000100: digit_now <= 4'd2;  // 输入2
-                    10'b0000001000: digit_now <= 4'd3;  // 输入3
-                    10'b0000010000: digit_now <= 4'd4;  // 输入4
-                    10'b0000100000: digit_now <= 4'd5;  // 输入5
-                    10'b0001000000: digit_now <= 4'd6;  // 输入6
-                    10'b0010000000: digit_now <= 4'd7;  // 输入7
-                    10'b0100000000: digit_now <= 4'd8;  // 输入8
-                    10'b1000000000: digit_now <= 4'd9;  // 输入9
-                    default: digit_now <= 4'd15;        // 无效输入，显示-
-                endcase
-            end
-        end
-    end
-
 ila_0 your_instance_name (
 	.clk(clk), // input wire clk
 
 
-	.probe0(shape), // input wire [0:0]  probe0  
-	.probe1(enter_flag), // input wire [0:0]  probe1 
-	.probe2(index), // input wire [3:0]  probe2 
-	.probe3(digit_now) // input wire [3:0]  probe3
+	.probe0(drive_clock), // input wire [0:0]  probe0  
+	.probe1(entershape), // input wire [0:0]  probe1 
+	.probe2(digit_now), // input wire [3:0]  probe2 
+	.probe3(index), // input wire [3:0]  probe3 
+	.probe4(keyshape) // input wire [9:0]  probe4
 );
 
 endmodule

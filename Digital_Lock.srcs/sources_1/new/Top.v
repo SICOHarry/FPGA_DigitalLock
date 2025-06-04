@@ -49,7 +49,7 @@ module Top(
     wire [3:0] digit3;
 
 
-    // 实例化密码输入模块
+    // 实例化密码模块
     Password password_inst (
         .clk(clk),
         .rst(rst),

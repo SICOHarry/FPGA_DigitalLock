@@ -31,7 +31,6 @@ module KeyInput(
     reg [3:0]       clk_cnt = 4'b0;         // 分频计数器，用于降低刷新频率
     reg             drive_clock;            // 用于驱动数码管的时钟
 
-    // reg [9:0]       shape;                  // 消抖信号
 
     always @(posedge clk or negedge rst) begin // 分频计数器 5MHz
         if (!rst) begin
@@ -48,84 +47,84 @@ module KeyInput(
         end
     end
 
-    DeShake key_in0(		
+    DeShake key_in0(                        // key0
         .drive_clock    (drive_clock),
         .rst            (rst),    
-        .key            (key_in[0]),         //按键信号
+        .key            (key_in[0]),        //按键信号
 
-        .shape          (shape[0])        //消抖信号
+        .shape          (shape[0])          //消抖信号
     );
 
-    DeShake key_in1(		
+    DeShake key_in1(                        // key1
         .drive_clock    (drive_clock),
         .rst            (rst),    
-        .key            (key_in[1]),         //按键信号
+        .key            (key_in[1]),        //按键信号
 
-        .shape          (shape[1])        //消抖信号
+        .shape          (shape[1])          //消抖信号
     );
 
-    DeShake key_in2(		
+    DeShake key_in2(                        // key2
         .drive_clock    (drive_clock),
         .rst            (rst),    
-        .key            (key_in[2]),         //按键信号
+        .key            (key_in[2]),        //按键信号
 
-        .shape          (shape[2])        //消抖信号
+        .shape          (shape[2])          //消抖信号
     );
 
-    DeShake key_in3(		
+    DeShake key_in3(                        // key3
         .drive_clock    (drive_clock),
         .rst            (rst),    
-        .key            (key_in[3]),         //按键信号
+        .key            (key_in[3]),        //按键信号
 
-        .shape          (shape[3])        //消抖信号
+        .shape          (shape[3])          //消抖信号
     );
 
-    DeShake key_in4(		
+    DeShake key_in4(                        // key4
         .drive_clock    (drive_clock),
         .rst            (rst),    
-        .key            (key_in[4]),         //按键信号
+        .key            (key_in[4]),        //按键信号
 
-        .shape          (shape[4])        //消抖信号
+        .shape          (shape[4])          //消抖信号
     );
 
-    DeShake key_in5(		
+    DeShake key_in5(                        // key5
         .drive_clock    (drive_clock),
         .rst            (rst),    
-        .key            (key_in[5]),         //按键信号
+        .key            (key_in[5]),        //按键信号
 
-        .shape          (shape[5])        //消抖信号
+        .shape          (shape[5])          //消抖信号
     );
 
-    DeShake key_in6(		
+    DeShake key_in6(                        // key6
         .drive_clock    (drive_clock),
         .rst            (rst),    
-        .key            (key_in[6]),         //按键信号
+        .key            (key_in[6]),        //按键信号
 
-        .shape          (shape[6])        //消抖信号
+        .shape          (shape[6])          //消抖信号
     );
 
-    DeShake key_in7(		
+    DeShake key_in7(                        // key7
         .drive_clock    (drive_clock),
         .rst            (rst),    
-        .key            (key_in[7]),         //按键信号
+        .key            (key_in[7]),        //按键信号
 
-        .shape          (shape[7])        //消抖信号
+        .shape          (shape[7])          //消抖信号
     );
 
-    DeShake key_in8(		
+    DeShake key_in8(                        // key8
         .drive_clock    (drive_clock),
         .rst            (rst),    
-        .key            (key_in[8]),         //按键信号
+        .key            (key_in[8]),        //按键信号
 
-        .shape          (shape[8])        //消抖信号
+        .shape          (shape[8])          //消抖信号
     );
 
-    DeShake key_in9(		
+    DeShake key_in9(                        // key9
         .drive_clock    (drive_clock),
         .rst            (rst),    
-        .key            (key_in[9]),         //按键信号
+        .key            (key_in[9]),        //按键信号
 
-        .shape          (shape[9])        //消抖信号
+        .shape          (shape[9])          //消抖信号
     );
 
 endmodule
