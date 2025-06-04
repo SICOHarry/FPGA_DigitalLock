@@ -48,14 +48,6 @@ module Top(
     wire [3:0] digit2;
     wire [3:0] digit3;
 
-    // // 实例化定时器模块
-    // Timer timer_inst (
-    //     .clk(clk),
-    //     .rst(rst),
-
-    //     .start(input_valid),
-    //     .timeout(timeout_5s)
-    // );
 
     // 实例化密码输入模块
     Password password_inst (

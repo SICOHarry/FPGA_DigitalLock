@@ -21,10 +21,10 @@
 
 
 module DeShake(		
-	input      clk,
 	input      drive_clock,		  
 	input      rst,    
 	input      key,         //按键信号
+
 	output reg shape        //消抖信号
 );
 	
@@ -36,8 +36,9 @@ module DeShake(
 //	.shape (shape)  
 //);
  
-	parameter delay = 1_000_000 - 1; //20ms计数，仿真建议50
+	parameter delay = 1_00_000 - 1; //20ms计数，仿真建议50
 	reg [19:0] t20ms;
+
 	reg        key_reg;
 	reg [ 1:0] cm   ;
  

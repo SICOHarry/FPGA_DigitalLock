@@ -17,7 +17,6 @@ proc create_report { reportName command } {
   }
 }
 set_param tcl.collectionResultDisplayLimit 0
-set_param general.maxThreads 8
 set_param xicom.use_bs_reader 1
 create_project -in_memory -part xc7a35tcpg236-1
 
@@ -34,6 +33,7 @@ set_property ip_output_repo d:/FPGA/Digital_Lock/Digital_Lock.cache/ip [current_
 set_property ip_cache_permissions {read write} [current_project]
 read_verilog -library xil_defaultlib {
   D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/DeShake.v
+  D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/KeyInput.v
   D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v
   D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/SegScanDisplay.v
   D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Top.v

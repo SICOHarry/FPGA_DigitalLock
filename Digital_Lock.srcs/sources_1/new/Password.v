@@ -40,21 +40,26 @@ module Password(
     reg [3:0]       clk_cnt = 4'b0;         // 分频计数器，用于降低刷新频率
     reg             drive_clock;            // 用于驱动数码管的时钟
 
-    wire      shape;                    // 消抖信号 // 接受下级模块输出的信号一般用wire
+    wire            shape;                  // 消抖信号 // 接受下级模块输出的信号一般用wire
+    wire [9:0]      keyshape;
+    reg [9:0]       keyshape_up_buf;        // 按键输入缓冲
+    reg [9:0]       keyshape_down_buf;      // 按键输入缓冲
+    // reg [9:0]       keyshape_up_edge;       // 按键上升沿
+    // reg [9:0]       keyshape_down_edge;     // 按键下降沿
 
     // reg [3:0] stored_pwd [3:0];     // 储存密码 默认1234
-    reg [3:0] input_buf [3:0];      // 输入密码
-    reg [2:0] index;                // 当前位数0-3
-    reg [3:0] digit_now;            // 当前位数的二进制存储
+    reg [3:0]       input_buf [3:0];      // 输入密码
+    reg [2:0]       index;                // 当前位数0-3
+    reg [3:0]       digit_now;            // 当前位数的二进制存储
 
-    reg [0:0] enter_flag = 1'b0;           // 确认按钮标志
+    reg [0:0]       enter_flag = 1'b0;           // 确认按钮标志
 
     // reg [2:0] fail_count;           // 失败次数计数
     // reg [31:0] lock_timer;          // 锁定计时器30min计数
     // reg locked;                     // 系统锁定标志
     // reg start_5s;                   // 5s定时器启动标志
 
-    always @(posedge clk or negedge rst) begin // 分频计数器 10MHz
+    always @(posedge clk or negedge rst) begin // 分频计数器 5MHz
         if (!rst) begin
             clk_cnt <= 4'b0;
             drive_clock <= 1'b1;
@@ -71,11 +76,19 @@ module Password(
 
     //例化模块
     DeShake shake1(		
-    	.clk   (clk),
         .drive_clock (drive_clock),
-    	.rst   (rst),    
-    	.key   (enter),      
-    	.shape (shape)
+        .rst   (rst),    
+        .key   (enter),
+
+        .shape (shape)
+    );
+
+    KeyInput keyinput1(
+        .clk            (clk),
+        .rst            (rst),
+        .key_in         (key_in),           // 密码输入0-9
+
+        .shape          (keyshape)          // 消抖信号
     );
 
     // initial begin                   // 默认密码1234
@@ -86,8 +99,31 @@ module Password(
     //     locked = 0;                 // 未锁定
     // end
 
-    always @(negedge shape or posedge rst) begin  // 时钟或者复位上升沿激活
-        if (!rst) begin                          // 复位
+    always @(posedge drive_clock or negedge rst) begin                      // 按键上升沿激活
+        if (!rst) begin
+            keyshape_up_buf <= 10'b0; // 复位时清空按键缓冲
+            digit_now <= 4'd15; // 复位时清空当前位数
+        end 
+        else begin
+            keyshape_up_buf <= keyshape; // 更新按键缓冲
+            case (keyshape & ~keyshape_up_buf)        // 检测哪个按键是上升沿
+                10'b0000000001: digit_now <= 4'd0;  // 输入0
+                10'b0000000010: digit_now <= 4'd1;  // 输入1
+                10'b0000000100: digit_now <= 4'd2;  // 输入2
+                10'b0000001000: digit_now <= 4'd3;  // 输入3
+                10'b0000010000: digit_now <= 4'd4;  // 输入4
+                10'b0000100000: digit_now <= 4'd5;  // 输入5
+                10'b0001000000: digit_now <= 4'd6;  // 输入6
+                10'b0010000000: digit_now <= 4'd7;  // 输入7
+                10'b0100000000: digit_now <= 4'd8;  // 输入8
+                10'b1000000000: digit_now <= 4'd9;  // 输入9
+                default: digit_now <= 4'd15;        // 无效输入，显示-
+            endcase
+        end
+    end
+
+    always @(posedge drive_clock or posedge rst) begin                      // 按键下降沿激活
+        if (!rst) begin
             index <= 0;             // 输入位数0
             // input_buf[0] <= 4'd15;  // 输入清空
             // input_buf[1] <= 4'd15;
@@ -102,7 +138,8 @@ module Password(
             // start_5s <= 1;          // 5s定时器启动
             // lock_timer <= 0;        // 30min锁定倒计时0
             // input_done <= 0;        // 输入未完成
-        end else begin
+        end
+        else begin
             // if (change_pwd) begin     // 密码更改模式
             //     input_done <= 1;       // 输入完成标志置位
             // end else begin             // 密码输入模式
@@ -125,26 +162,29 @@ module Password(
             //     input_done <= 0;
             //     start_5s <= 0;          // 停止5s定时器
             // end
-            case (index)
-                3: begin
-                    digit0 <= digit_now; // 输入当前位数
-                    index <= 0;         // 输入位数清零
-                end
-                2: begin 
-                    digit1 <= digit_now;
-                    index <= index + 1; // 输入位数+1
-                end
-                1: begin 
-                    digit2 <= digit_now;
-                    index <= index + 1; // 输入位数+1
-                end
-                0: begin 
-                    digit3 <= digit_now;
-                    index <= index + 1; // 输入位数+1
-                end
-                default: ; // 不处理其他情况
-            endcase
-            
+            keyshape_down_buf <= keyshape; // 更新按键缓冲
+            if ((~keyshape & keyshape_down_buf) && keyshape == 0'b0000000000) begin // 检测哪个按键是下降沿
+                case (index)
+                    3: begin
+                        digit0 <= digit_now; // 输入当前位数
+                        index <= 0;         // 输入位数清零
+                    end
+                    2: begin 
+                        digit1 <= digit_now;
+                        index <= index + 1; // 输入位数+1
+                    end
+                    1: begin 
+                        digit2 <= digit_now;
+                        index <= index + 1; // 输入位数+1
+                    end
+                    0: begin 
+                        digit3 <= digit_now;
+                        index <= index + 1; // 输入位数+1
+                    end
+                    default: ; // 不处理其他情况
+                endcase
+            end
+
                 // input_done <= 1;
                 // if (change_pwd) begin
                 //     stored_pwd[0] <= input_buf[0];
@@ -190,7 +230,7 @@ module Password(
                     10'b0010000000: digit_now <= 4'd7;  // 输入7
                     10'b0100000000: digit_now <= 4'd8;  // 输入8
                     10'b1000000000: digit_now <= 4'd9;  // 输入9
-                    default: digit_now <= 4'd15;        // 无效输入，显示空白
+                    default: digit_now <= 4'd15;        // 无效输入，显示-
                 endcase
             end
         end
