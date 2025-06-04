@@ -152,7 +152,7 @@ module SegScanDisplay(
     //         seg <= 7'b1111111;    
     //    end
     //    else begin
-            case (current_digit)             // 根据当前数字选择段选
+            case (current_digit)             // 根据当前数字选择段选 gfedcba
                 4'd0: seg <= 7'b1000000;      // 显示0
                 4'd1: seg <= 7'b1111001;      // 显示1
                 4'd2: seg <= 7'b0100100;      // 显示2
@@ -165,6 +165,7 @@ module SegScanDisplay(
                 4'd9: seg <= 7'b0010000;      // 显示9
                 4'd10: seg <= 7'b1111111;     // 禁用时清除当前数字
                 4'd11: seg <= 7'b0111111;     // 显示-
+                4'd12: seg <= 7'b0001001;     // 显示H
                 default: seg <= 7'b0111111;   // 无效输入，显示空白
             endcase
         // end

@@ -28,7 +28,7 @@
         <Option Id="PROBE_PORT_BIT_COUNT" value="1"/>
       </probeOptions>
       <nets>
-        <net name="password_inst/shape"/>
+        <net name="password_inst/entershape"/>
       </nets>
     </probe>
     <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
@@ -58,27 +58,13 @@
         <Option Id="HW_ILA" value="password_inst/your_instance_name"/>
         <Option Id="PROBE_PORT" value="3"/>
         <Option Id="PROBE_PORT_BITS" value="0"/>
-        <Option Id="PROBE_PORT_BIT_COUNT" value="3"/>
+        <Option Id="PROBE_PORT_BIT_COUNT" value="4"/>
       </probeOptions>
       <nets>
-        <net name="password_inst/index[2]"/>
-        <net name="password_inst/index[1]"/>
-        <net name="password_inst/index[0]"/>
-      </nets>
-    </probe>
-    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
-      <probeOptions Id="DebugProbeParams">
-        <Option Id="BSCAN_SWITCH_INDEX" value="0"/>
-        <Option Id="CORE_LOCATION" value="1:0"/>
-        <Option Id="CORE_UUID" value="5defee9157cb5f128b1e0039cc4ba63f"/>
-        <Option Id="HUB_CLK_INPUT_FREQ_HZ" value=""/>
-        <Option Id="HW_ILA" value="password_inst/your_instance_name"/>
-        <Option Id="PROBE_PORT" value="3"/>
-        <Option Id="PROBE_PORT_BITS" value="3"/>
-        <Option Id="PROBE_PORT_BIT_COUNT" value="1"/>
-      </probeOptions>
-      <nets>
-        <net name="password_inst/&lt;const0>"/>
+        <net name="password_inst/digit0[3]"/>
+        <net name="password_inst/digit0[2]"/>
+        <net name="password_inst/digit0[1]"/>
+        <net name="password_inst/digit0[0]"/>
       </nets>
     </probe>
     <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
@@ -90,19 +76,31 @@
         <Option Id="HW_ILA" value="password_inst/your_instance_name"/>
         <Option Id="PROBE_PORT" value="4"/>
         <Option Id="PROBE_PORT_BITS" value="0"/>
-        <Option Id="PROBE_PORT_BIT_COUNT" value="10"/>
+        <Option Id="PROBE_PORT_BIT_COUNT" value="4"/>
       </probeOptions>
       <nets>
-        <net name="password_inst/keyshape[9]"/>
-        <net name="password_inst/keyshape[8]"/>
-        <net name="password_inst/keyshape[7]"/>
-        <net name="password_inst/keyshape[6]"/>
-        <net name="password_inst/keyshape[5]"/>
-        <net name="password_inst/keyshape[4]"/>
-        <net name="password_inst/keyshape[3]"/>
-        <net name="password_inst/keyshape[2]"/>
-        <net name="password_inst/keyshape[1]"/>
-        <net name="password_inst/keyshape[0]"/>
+        <net name="password_inst/digit1[3]"/>
+        <net name="password_inst/digit1[2]"/>
+        <net name="password_inst/digit1[1]"/>
+        <net name="password_inst/digit1[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="BSCAN_SWITCH_INDEX" value="0"/>
+        <Option Id="CORE_LOCATION" value="1:0"/>
+        <Option Id="CORE_UUID" value="5defee9157cb5f128b1e0039cc4ba63f"/>
+        <Option Id="HUB_CLK_INPUT_FREQ_HZ" value=""/>
+        <Option Id="HW_ILA" value="password_inst/your_instance_name"/>
+        <Option Id="PROBE_PORT" value="5"/>
+        <Option Id="PROBE_PORT_BITS" value="0"/>
+        <Option Id="PROBE_PORT_BIT_COUNT" value="4"/>
+      </probeOptions>
+      <nets>
+        <net name="password_inst/digit2[3]"/>
+        <net name="password_inst/digit2[2]"/>
+        <net name="password_inst/digit2[1]"/>
+        <net name="password_inst/digit2[0]"/>
       </nets>
     </probe>
   </probeset>

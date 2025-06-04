@@ -41,20 +41,20 @@ module Password(
     reg             drive_clock;            // 用于驱动数码管的时钟
 
     wire            entershape;                  // 消抖信号 // 接受下级模块输出的信号一般用wire
+    reg             entershape_up_buf;          // 按键输入缓冲
+
     wire [9:0]      keyshape;
     reg [9:0]       keyshape_up_buf;        // 按键输入缓冲
     reg [9:0]       keyshape_down_buf;      // 按键输入缓冲
 
-    // reg [3:0] stored_pwd [3:0];     // 储存密码 默认1234
+    reg [3:0]       stored_pwd [3:0];       // 储存密码 默认1234
     reg [3:0]       input_buf [3:0];      // 输入密码
-    reg [2:0]       index;                // 当前位数0-3
-    reg [3:0]       digit_now;            // 当前位数的二进制存储
+    reg [2:0]       index;                  // 当前位数0-3
+    reg [3:0]       digit_now;              // 当前位数的二进制存储
 
-    reg [0:0]       enter_flag = 1'b0;           // 确认按钮标志
-
+    reg [0:0]       locked;                 // 系统锁定标志
     // reg [2:0] fail_count;           // 失败次数计数
     // reg [31:0] lock_timer;          // 锁定计时器30min计数
-    // reg locked;                     // 系统锁定标志
     // reg start_5s;                   // 5s定时器启动标志
 
     always @(posedge clk or negedge rst) begin // 分频计数器 5MHz
@@ -73,7 +73,7 @@ module Password(
     end
 
     //例化模块
-    DeShake shake1(		
+    DeShake shake1(
         .drive_clock    (drive_clock),
         .rst            (rst),
         .key            (enter),
@@ -89,13 +89,14 @@ module Password(
         .shape          (keyshape)          // 消抖信号
     );
 
-    // initial begin                        // 默认密码1234
-    //     stored_pwd[0] = 4'd1;
-    //     stored_pwd[1] = 4'd2;
-    //     stored_pwd[2] = 4'd3;
-    //     stored_pwd[3] = 4'd4;
-    //     locked = 0;                      // 未锁定
-    // end
+    initial begin                           // 默认密码1234
+        stored_pwd[3] = 4'd1;
+        stored_pwd[2] = 4'd2;
+        stored_pwd[1] = 4'd3;
+        stored_pwd[0] = 4'd4;
+
+        locked = 0;                         // 锁定
+    end
 
     always @(posedge drive_clock or negedge rst) begin                      // 按键上升沿激活
         if (!rst) begin
@@ -103,7 +104,7 @@ module Password(
             digit_now <= 4'd15; // 复位时清空当前位数
         end 
         else begin
-            digit_now <= digit_now;
+            digit_now <= digit_now;                 // 保持当前位数
             keyshape_up_buf <= keyshape; // 更新按键缓冲
             case (keyshape & ~keyshape_up_buf)        // 检测哪个按键是上升沿
                 10'b0000000001: digit_now <= 4'd0;  // 输入0
@@ -125,16 +126,14 @@ module Password(
     always @(posedge drive_clock or posedge rst) begin                      // 按键下降沿激活
         if (!rst) begin
             index <= 0;             // 输入位数0
-            // input_buf[0] <= 4'd15;  // 输入清空
-            // input_buf[1] <= 4'd15;
-            // input_buf[2] <= 4'd15;
-            // input_buf[3] <= 4'd15;
-            digit0 <= 4'd15;        // 输出清空
-            digit1 <= 4'd15;
-            digit2 <= 4'd15;
-            digit3 <= 4'd15;
+            input_buf[0] <= 4'd15;  // 输入清空
+            input_buf[1] <= 4'd15;
+            input_buf[2] <= 4'd15;
+            input_buf[3] <= 4'd15;
+
+            locked <= 0;                // 系统锁定
             // fail_count <= 0;        // 失败次数0
-            // locked <= 0;            // 未锁定
+
             // start_5s <= 1;          // 5s定时器启动
             // lock_timer <= 0;        // 30min锁定倒计时0
             // input_done <= 0;        // 输入未完成
@@ -163,26 +162,52 @@ module Password(
             //     start_5s <= 0;          // 停止5s定时器
             // end
             keyshape_down_buf <= keyshape; // 更新按键缓冲
-            if ((~keyshape & keyshape_down_buf) && keyshape == 0'b0000000000) begin // 检测哪个按键是下降沿
+            entershape_up_buf <= entershape;   // 更新按键缓冲
+            if ((~keyshape & keyshape_down_buf) && keyshape == 0'b0000000000) begin // 检测哪个按键是下降沿 && 防爆
                 case (index)
                     3: begin
-                        digit0 <= digit_now; // 输入当前位数
+                        input_buf[0] <= digit_now; // 输入当前位数
                         index <= 0;         // 输入位数清零
                     end
                     2: begin 
-                        digit1 <= digit_now;
+                        input_buf[1] <= digit_now;
                         index <= index + 1; // 输入位数+1
                     end
                     1: begin 
-                        digit2 <= digit_now;
+                        input_buf[2] <= digit_now;
                         index <= index + 1; // 输入位数+1
                     end
                     0: begin 
-                        digit3 <= digit_now;
+                        input_buf[3] <= digit_now;
                         index <= index + 1; // 输入位数+1
                     end
                     default: ; // 不处理其他情况
                 endcase
+            end
+            else if (entershape && ~entershape_up_buf) begin // 检测回车键按下
+                if (~locked) begin
+                    if (stored_pwd[0] == input_buf[0] && 
+                        stored_pwd[1] == input_buf[1] && 
+                        stored_pwd[2] == input_buf[2] && 
+                        stored_pwd[3] == input_buf[3]) begin
+                        locked <= 1;        // 密码正确，解锁
+                        input_buf[0] <= 4'd6; // 显示6
+                        input_buf[1] <= 4'd6;
+                        input_buf[2] <= 4'd6;
+                        input_buf[3] <= 4'd6;
+                    end
+                    else begin
+                        locked <= 1;        // 密码错误，保持锁定
+                        input_buf[0] <= 4'd12; // 显示H
+                        input_buf[1] <= 4'd12;
+                        input_buf[2] <= 4'd12;
+                        input_buf[3] <= 4'd12;
+                        // fail_count <= fail_count + 1; // 错误次数+1
+                        // if (fail_count >= 4) begin
+                        //     locked <= 1;    // 锁定30分钟
+                        // end
+                    end
+                end
             end
 
                 // input_done <= 1;
@@ -213,6 +238,21 @@ module Password(
         // lock_system <= locked;
     end
 
+    always @(posedge drive_clock or posedge rst) begin                        // 输出当前值
+        if (!rst) begin
+            digit0 <= 4'd15; // 清空输出
+            digit1 <= 4'd15;
+            digit2 <= 4'd15;
+            digit3 <= 4'd15;
+        end 
+        else begin
+            digit0 <= input_buf[0]; // 输出当前输入
+            digit1 <= input_buf[1];
+            digit2 <= input_buf[2];
+            digit3 <= input_buf[3];
+        end
+    end
+
 ila_0 your_instance_name (
 	.clk(clk), // input wire clk
 
@@ -220,8 +260,9 @@ ila_0 your_instance_name (
 	.probe0(drive_clock), // input wire [0:0]  probe0  
 	.probe1(entershape), // input wire [0:0]  probe1 
 	.probe2(digit_now), // input wire [3:0]  probe2 
-	.probe3(index), // input wire [3:0]  probe3 
-	.probe4(keyshape) // input wire [9:0]  probe4
+	.probe3(digit0), // input wire [3:0]  probe3 
+	.probe4(digit1), // input wire [3:0]  probe4 
+	.probe5(digit2) // input wire [3:0]  probe5
 );
 
 endmodule
