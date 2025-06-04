@@ -36,31 +36,47 @@ module Password(
     // output reg input_done,          // 输入完成标志
     // output reg lock_system          // 系统锁定标志
 );
+    localparam      CLK_DIV = 4'd10;        // 分频系数 控制数码管刷新频率
+    reg [3:0]       clk_cnt = 4'b0;         // 分频计数器，用于降低刷新频率
+    reg             drive_clock;            // 用于驱动数码管的时钟
+
+    wire      shape;                    // 消抖信号 // 接受下级模块输出的信号一般用wire
+
     // reg [3:0] stored_pwd [3:0];     // 储存密码 默认1234
     reg [3:0] input_buf [3:0];      // 输入密码
     reg [2:0] index;                // 当前位数0-3
     reg [3:0] digit_now;            // 当前位数的二进制存储
+
+    reg [0:0] enter_flag = 1'b0;           // 确认按钮标志
+
     // reg [2:0] fail_count;           // 失败次数计数
     // reg [31:0] lock_timer;          // 锁定计时器30min计数
     // reg locked;                     // 系统锁定标志
     // reg start_5s;                   // 5s定时器启动标志
 
-    // 实例化5s定时器模块
-    // Timer timer_inst (
-    //     .clk(clk),
-    //     .rst(rst),
+    always @(posedge clk or negedge rst) begin // 分频计数器 10MHz
+        if (!rst) begin
+            clk_cnt <= 4'b0;
+            drive_clock <= 1'b1;
+        end
+        else if (clk_cnt == CLK_DIV - 1'd1) begin
+            clk_cnt <= 4'b0;
+            drive_clock <= ~drive_clock;    // 翻转时钟信号
+        end 
+        else begin
+            clk_cnt <= clk_cnt + 1'b1;      // 计数器递增
+            drive_clock <= drive_clock;     // 保持时钟信号不变
+        end
+    end
 
-    //     .start(start_5s),
-    //     .timeout(timeout)
-    // );
-
-    // //例化模块
-    // shake shake1(		
-    // 	.clk   (clk),		  
-    // 	.rst   (rst),    
-    // 	.key   (enter),      
-    // 	.shape (shape)
-    // );
+    //例化模块
+    DeShake shake1(		
+    	.clk   (clk),
+        .drive_clock (drive_clock),
+    	.rst   (rst),    
+    	.key   (enter),      
+    	.shape (shape)
+    );
 
     // initial begin                   // 默认密码1234
     //     stored_pwd[0] = 4'd1;
@@ -70,13 +86,13 @@ module Password(
     //     locked = 0;                 // 未锁定
     // end
 
-    always @(posedge clk or posedge rst) begin  // 时钟上升沿或复位上升沿激活
-        if (rst) begin                          // 复位
+    always @(negedge shape or posedge rst) begin  // 时钟或者复位上升沿激活
+        if (!rst) begin                          // 复位
             index <= 0;             // 输入位数0
-            input_buf[0] <= 4'd15;  // 输入清空
-            input_buf[1] <= 4'd15;
-            input_buf[2] <= 4'd15;
-            input_buf[3] <= 4'd15;
+            // input_buf[0] <= 4'd15;  // 输入清空
+            // input_buf[1] <= 4'd15;
+            // input_buf[2] <= 4'd15;
+            // input_buf[3] <= 4'd15;
             digit0 <= 4'd15;        // 输出清空
             digit1 <= 4'd15;
             digit2 <= 4'd15;
@@ -86,46 +102,49 @@ module Password(
             // start_5s <= 1;          // 5s定时器启动
             // lock_timer <= 0;        // 30min锁定倒计时0
             // input_done <= 0;        // 输入未完成
-        end
-        // else if (locked) begin              // 错误次数过多被锁定30min
-        //     if (lock_timer >= 900_000_000) begin // 30分钟到（50MHz）
-        //         locked <= 0;
-        //         fail_count <= 0;
-        //         lock_timer <= 0;
-        //     end else begin
-        //         lock_timer <= lock_timer + 1;       // 30min计数
-        //     end
-        // end
-        // else if (start_5s == 0) begin
-        //     start_5s <= 1;          // 重置5s定时器
-        // end
-        // else if (timeout) begin             // 超时5秒后自动清除输入
-        //     index <= 0;
-        //     input_done <= 0;
-        //     start_5s <= 0;          // 停止5s定时器
-        // end
-        else if (shape && index < 4) begin  // 输入确认
-            case(key_in)
-                10'b0000000001: digit_now <= 4'd0;  // 输入0
-                10'b0000000010: digit_now <= 4'd1;  // 输入1
-                10'b0000000100: digit_now <= 4'd2;  // 输入2
-                10'b0000001000: digit_now <= 4'd3;  // 输入3
-                10'b0000010000: digit_now <= 4'd4;  // 输入4
-                10'b0000100000: digit_now <= 4'd5;  // 输入5
-                10'b0001000000: digit_now <= 4'd6;  // 输入6
-                10'b0010000000: digit_now <= 4'd7;  // 输入7
-                10'b0100000000: digit_now <= 4'd8;  // 输入8
-                10'b1000000000: digit_now <= 4'd9;  // 输入9
-                default: digit_now <= 4'd15;        // 无效输入，显示空白
+        end else begin
+            // if (change_pwd) begin     // 密码更改模式
+            //     input_done <= 1;       // 输入完成标志置位
+            // end else begin             // 密码输入模式
+            //     input_done <= 0;       // 输入未完成标志清零
+            // end
+            // else if (locked) begin              // 错误次数过多被锁定30min
+            //     if (lock_timer >= 900_000_000) begin // 30分钟到（50MHz）
+            //         locked <= 0;
+            //         fail_count <= 0;
+            //         lock_timer <= 0;
+            //     end else begin
+            //         lock_timer <= lock_timer + 1;       // 30min计数
+            //     end
+            // end
+            // else if (start_5s == 0) begin
+            //     start_5s <= 1;          // 重置5s定时器
+            // end
+            // else if (timeout) begin             // 超时5秒后自动清除输入
+            //     index <= 0;
+            //     input_done <= 0;
+            //     start_5s <= 0;          // 停止5s定时器
+            // end
+            case (index)
+                3: begin
+                    digit0 <= digit_now; // 输入当前位数
+                    index <= 0;         // 输入位数清零
+                end
+                2: begin 
+                    digit1 <= digit_now;
+                    index <= index + 1; // 输入位数+1
+                end
+                1: begin 
+                    digit2 <= digit_now;
+                    index <= index + 1; // 输入位数+1
+                end
+                0: begin 
+                    digit3 <= digit_now;
+                    index <= index + 1; // 输入位数+1
+                end
+                default: ; // 不处理其他情况
             endcase
-            input_buf[index] <= digit_now;          // 存储输入
-            digit3 <= input_buf[3];                 // 更新输出
-            digit2 <= input_buf[2];
-            digit1 <= input_buf[1];
-            digit0 <= input_buf[0];
-            index <= index + 1;             // 输入位数+1
-            if (index == 4) begin
-                index <= 0;                         // 循环
+            
                 // input_done <= 1;
                 // if (change_pwd) begin
                 //     stored_pwd[0] <= input_buf[0];
@@ -149,9 +168,42 @@ module Password(
                             // locked <= 1;
                     // end
                 // end
-            end
-            // start_5s <= 0;          // 停止5s定时器
+                // start_5s <= 0;          // 停止5s定时器
         end
         // lock_system <= locked;
     end
+
+    always @(posedge shape or negedge rst) begin // 确认按钮松开或复位上升沿激活
+        if (!rst) begin
+            digit_now <= 4'd15; // 复位时清空当前位数
+        end 
+        else begin
+            if (shape) begin
+                case (key_in)
+                    10'b0000000001: digit_now <= 4'd0;  // 输入0
+                    10'b0000000010: digit_now <= 4'd1;  // 输入1
+                    10'b0000000100: digit_now <= 4'd2;  // 输入2
+                    10'b0000001000: digit_now <= 4'd3;  // 输入3
+                    10'b0000010000: digit_now <= 4'd4;  // 输入4
+                    10'b0000100000: digit_now <= 4'd5;  // 输入5
+                    10'b0001000000: digit_now <= 4'd6;  // 输入6
+                    10'b0010000000: digit_now <= 4'd7;  // 输入7
+                    10'b0100000000: digit_now <= 4'd8;  // 输入8
+                    10'b1000000000: digit_now <= 4'd9;  // 输入9
+                    default: digit_now <= 4'd15;        // 无效输入，显示空白
+                endcase
+            end
+        end
+    end
+
+ila_0 your_instance_name (
+	.clk(clk), // input wire clk
+
+
+	.probe0(shape), // input wire [0:0]  probe0  
+	.probe1(enter_flag), // input wire [0:0]  probe1 
+	.probe2(index), // input wire [3:0]  probe2 
+	.probe3(digit_now) // input wire [3:0]  probe3
+);
+
 endmodule
