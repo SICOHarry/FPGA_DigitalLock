@@ -353,7 +353,7 @@ module Password(
                         led_flag <= 2'b10;  // LED闪烁效果
                         
                         fail_count <= fail_count + 1; // 错误次数+1
-                        if (fail_count == 3'd5) begin                                       // 错误次数达到5次
+                        if (fail_count == 3'd4) begin                                       // 错误次数达到5次
                             locked_30min <= 1; // 锁定30min
                             fail_count <= 0;    // 错误次数清零
                             locked_30min_cnt <= 0; // 锁定计时器清零
