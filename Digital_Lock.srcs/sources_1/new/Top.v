@@ -30,19 +30,10 @@ module Top(
 
     output wire [6:0] seg,           // 数码管显示
     output wire [3:0] an,            // 数码管位选
-    // output lock_system          // 系统锁定标志
 
-    output wire [7:0] led          // LED指示灯
+    output wire [7:0] led,          // LED指示灯
+    output wire [4:0] led_5s      // LED倒计时5s
 );
-    // 内部信号定义
-    // wire timeout_5s;            // 每位的5s超时标志
-    // wire locked_30min;          // 锁定30分钟标志
-    // wire start;                 // 开始标志
-    // wire input_done;            // 输入完成标志
-    // wire correct;               // 密码正确标志
-    // wire lock_system;           // 系统锁定标志
-    // wire [6:0] seg;             // 数码管显示
-    // wire [3:0] an;              // 数码管位选
     wire [3:0] input_buf [3:0]; // 当前输入
     wire [3:0] pwd_buf   [3:0]; // 当前密码
     wire [1:0] input_count;     // 当前输入位数
@@ -51,26 +42,22 @@ module Top(
     wire [3:0] digit2;
     wire [3:0] digit3;
 
-
     // 实例化密码模块
     Password password_inst (
         .clk(clk),
         .rst(rst),
         .enter(enter),
-
         .key_in(key_in),
         .key_up(key_up),
         .key_down(key_down),
-        // .timeout(timeout_5s),
 
-        // .correct(correct),
         .digit0(digit0),
         .digit1(digit1),
         .digit2(digit2),
         .digit3(digit3),
-        // .input_done(input_done),
-        // .lock_system(lock_system)
-        .led(led)
+
+        .led(led),
+        .led_5s(led_5s)
     );
     
     // 实例化数码管显示模块
@@ -85,13 +72,6 @@ module Top(
         .seg(seg),
         .an(an)
     );
-
-    // always @(posedge clk) begin
-    //     digit0 <= 4'd0;
-    //     digit1 <= 4'd7;
-    //     digit2 <= 4'd2;
-    //     digit3 <= 4'd1;
-    // end    
     
 
 endmodule

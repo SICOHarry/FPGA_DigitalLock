@@ -21,62 +21,59 @@
 
 
 module Password(
-    input clk,
-    input rst,
-    input enter,                    // 密码输入确认
-    input [9:0] key_in,             // 密码输入0-9
-    input key_up,               // 上按钮
-    input key_down,             // 下按钮
-    // input timeout,                  // 定时器超时信号5s
+    input               clk,
+    input               rst,
+    input               enter,                      // 密码输入确认
+    input [9:0]         key_in,                     // 密码输入0-9
+    input               key_up,                     // 上按钮
+    input               key_down,                   // 下按钮
 
-    // output reg correct,             // 密码正确标志
-    output reg [3:0] digit0,        // 输出密码
-    output reg [3:0] digit1,
-    output reg [3:0] digit2,
-    output reg [3:0] digit3,
-    // output reg input_done,          // 输入完成标志
-    // output reg lock_system          // 系统锁定标志
+    output reg [3:0]    digit0,                     // 输出密码
+    output reg [3:0]    digit1,
+    output reg [3:0]    digit2,
+    output reg [3:0]    digit3,
 
-    output wire [7:0] led           // LED状态指示
+    output wire [7:0]   led,                        // LED状态指示
+    output wire [4:0]   led_5s                      // LED倒计时5s
 );
-    // drive_clock 工作时钟
-    localparam      CLK_DIV = 4'd10;        // 分频系数 控制数码管刷新频率
-    reg [3:0]       clk_cnt = 4'b0;         // 分频计数器，用于降低刷新频率
-    reg             drive_clock;            // 用于驱动数码管的时钟
+    // drive_clock 工作时钟5M
+    localparam          CLK_DIV = 4'd10;            // 分频系数 控制数码管刷新频率
+    reg [3:0]           clk_cnt = 4'b0;             // 分频计数器，用于降低刷新频率
+    reg                 drive_clock;                // 用于驱动数码管的时钟
 
     // drive_clock_10k 由于5M*60*30 = 9_000_000_000 超过最大限制410_065_408，所以改用10k作为工作时钟
-    localparam      CLK_DIV_10K = 8'd250; // 分频系数 控制30min锁定计时器
-    reg [7:0]       clk_cnt_10k = 8'b0;   // 分频计数器，用于降低刷新频率
-    reg             drive_clock_10k;      // 用于驱动30min锁定计时器的时钟
+    localparam          CLK_DIV_10K = 8'd250;       // 分频系数 控制30min锁定计时器
+    reg [7:0]           clk_cnt_10k = 8'b0;         // 分频计数器，用于降低刷新频率
+    reg                 drive_clock_10k;            // 用于驱动30min锁定计时器的时钟
 
-    wire            entershape;                  // 消抖信号 // 接受下级模块输出的信号一般用wire
-    reg             entershape_buf;          // 按键输入缓冲
+    wire                entershape;                 // 消抖信号 // 接受下级模块输出的信号一般用wire
+    reg                 entershape_buf;             // 按键输入缓冲
 
-    wire [9:0]      keyshape;
-    reg [9:0]       keyshape_up_buf;        // 按键输入缓冲
-    reg [9:0]       keyshape_down_buf;      // 按键输入缓冲
-    wire            key_up_shape;           // 上按钮消抖信号
-    reg             key_up_shape_buf;       // 上按钮输入缓冲
-    wire            key_down_shape;         // 下按钮消抖信号
-    reg             key_down_shape_buf;     // 下按钮输入缓冲
+    wire [9:0]          keyshape;
+    reg [9:0]           keyshape_up_buf;            // 按键输入缓冲
+    reg [9:0]           keyshape_down_buf;          // 按键输入缓冲
+    wire                key_up_shape;               // 上按钮消抖信号
+    reg                 key_up_shape_buf;           // 上按钮输入缓冲
+    wire                key_down_shape;             // 下按钮消抖信号
+    reg                 key_down_shape_buf;         // 下按钮输入缓冲
 
-    reg [1:0]       led_flag;               // LED状态标志
-    reg [15:0]      led_blink_cnt;          // LED闪烁计数器
+    reg [1:0]           led_flag;                   // LED状态标志
+    reg [15:0]          led_blink_cnt;              // LED闪烁计数器
 
-    reg [3:0]       stored_pwd [3:0];       // 储存密码 默认1234
-    reg [3:0]       input_buf [3:0];        // 输入密码
-    reg [2:0]       index;                  // 当前位数0-3
-    reg [3:0]       digit_now;              // 当前位数的二进制存储
+    reg [3:0]           stored_pwd [3:0];           // 储存密码 默认1234
+    reg [3:0]           input_buf [3:0];            // 输入密码
+    reg [2:0]           index;                      // 当前位数0-3
+    reg [3:0]           digit_now;                  // 当前位数的二进制存储
 
-    reg [0:0]       opened;                 // 开启标志
-    reg [0:0]       locked_30min;           // 系统锁定30min标志
-    reg [0:0]       change_pwd;             // 密码更改模式标志
-    reg [2:0]       fail_count;             // 失败次数计数
-    reg [27:0]      locked_30min_cnt;       // 锁定计时器30min计数
+    reg [0:0]           opened;                     // 开启标志
+    reg [0:0]           locked_30min;               // 系统锁定30min标志
+    reg [0:0]           change_pwd;                 // 密码更改模式标志
+    reg [2:0]           fail_count;                 // 失败次数计数
+    reg [27:0]          locked_30min_cnt;           // 锁定计时器30min计数
 
-    reg [0:0]       start_5s_flag;                  // 5s定时器启动标志
-    parameter       DELAY_CYCLES = 32'd500_000_000; // 延时周期数（可配置） 5s
-    wire            delay_finish_flag; // 延时结束标志
+    reg [0:0]           start_5s_flag;              // 5s定时器启动标志
+    parameter           DELAY_CYCLES = 32'd500_000_000; // 延时周期数（可配置） 5s
+    wire                delay_finish_flag;          // 延时结束标志
     
     always @(posedge clk or negedge rst) begin // 分频计数器 5MHz
         if (!rst) begin
@@ -133,10 +130,8 @@ module Password(
         .clk            (clk),              // 100MHz clock
         .drive_clock    (drive_clock),      // 5MHz clock
         .rst            (rst),
-        .flag           (led_flag),         //0  : LED off
-                                            //1  : LED on
-                                            //2  : LED blink(false)
-                                            //3  : LED Flow(true)
+        .flag           (led_flag),         // LED状态
+
         .led            (led)
     );
 
@@ -145,7 +140,8 @@ module Password(
         .reset          (rst),              // 异步复位
         .start          (start_5s_flag),    // 启动延时
         .delay_cycles   (DELAY_CYCLES),     // 延时周期数（可配置） 5s
-        .flag           (delay_finish_flag) // 输出的 flag 信号
+        .flag           (delay_finish_flag), // 输出的 flag 信号
+        .led_5s         (led_5s)          // LED倒计时5s
     );
 
 
@@ -397,17 +393,5 @@ module Password(
             digit3 <= input_buf[3];
         end
     end
-
-ila_0 your_instance_name (
-	.clk(clk), // input wire clk
-
-
-	.probe0(drive_clock), // input wire [0:0]  probe0  
-	.probe1(start_5s_flag), // input wire [0:0]  probe1 
-	.probe2(delay_finish_flag), // input wire [3:0]  probe2 
-	.probe3(keyshape), // input wire [3:0]  probe3 
-	.probe4(entershape), // input wire [5:0]  probe4 
-	.probe5(led) // input wire [6:0]  probe5
-);
 
 endmodule

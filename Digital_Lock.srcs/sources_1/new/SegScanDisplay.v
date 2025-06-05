@@ -42,11 +42,6 @@ module SegScanDisplay(
     reg [3:0]       current_digit;          // 当前显示的数字
     reg [15:0]      num;                    // 四个数字的内部寄存器
 
-    // assign          digit0 = 4'b0000;                // 四位数码管初始值为0
-    // assign          digit1 = 4'b0000;
-    // assign          digit2 = 4'b0000;
-    // assign          digit3 = 4'b0000;
-    // reg o_flag=1'b0; //熄灭标志
 
     always @(posedge clk or negedge rst) begin // 分频计数器 10MHz
         if (!rst) begin
@@ -89,26 +84,6 @@ module SegScanDisplay(
             end
         end
     end
-    
-    // always @(posedge drive_clock or negedge rst) begin // 熄灭标志
-    //     if (!rst) begin
-    //         o_flag = 1'b0;
-    //     end
-    //     else begin
-    //         if (cnt_1ms == MAX_NUM - 17'd2 && !flag_1ms) begin
-    //                     o_flag = 1'b1;
-    //         end
-    //         else if (cnt_1ms == 1'b1 && flag_1ms ) begin
-    //                     o_flag = 1'b0;
-    //                 end
-    //         else begin
-    //             o_flag<=o_flag;
-    //         end
-    //     end
-    // end
-
-
-
 
     always @(posedge flag_1ms or negedge rst) begin // 数码管选择
         if (!rst) begin
@@ -144,14 +119,6 @@ module SegScanDisplay(
     end
 
     always @(negedge drive_clock) begin // 数码管显示or negedge rst
-        // if (!rst) begin
-        //     seg <= 7'b1111111;               // 复位时关闭所有段选
-        // end
-        // else begin
-    //    if(o_flag) begin
-    //         seg <= 7'b1111111;    
-    //    end
-    //    else begin
             case (current_digit)             // 根据当前数字选择段选 gfedcba
                 4'd0: seg <= 7'b1000000;      // 显示0
                 4'd1: seg <= 7'b1111001;      // 显示1
@@ -170,7 +137,6 @@ module SegScanDisplay(
                 4'd14: seg <= 7'b1110110;     // 显示上下杠
                 default: seg <= 7'b0111111;   // 无效输入，显示空白
             endcase
-        // end
     end
 
 endmodule

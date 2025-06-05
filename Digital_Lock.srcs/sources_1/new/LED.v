@@ -23,10 +23,7 @@ module LED(
     input clk,
     input drive_clock,  // 5MHz clock
     input rst,
-    input [1:0] flag,   //0  : LED off
-                        //1  : LED on
-                        //2  : LED blink(false)
-                        //3  : LED Flow(true)
+    input [1:0] flag,   // LED control flag
 
     output reg [7:0] led
     );
@@ -35,19 +32,15 @@ module LED(
     parameter       FLOW_CNT = 21'd1_000_000 - 1;   // 流动效果计数
 
     reg [20:0]      counter; // 21-bit counter for blink timing
-    reg [2:0]       blink_count; // Counts from 0 to 6 (3 on/off cycles)
-    reg [5:0]       flow_count; // Counts from 0 to 4 (3 cycles)
+    reg [0:0]       flow_count; // 1-bit counter for flow effect
 
-    reg [1:0]       my_flag; // Internal flag for flow effect
 
     always @(posedge drive_clock or negedge rst) begin
         if (!rst) begin
             led <= 8'b00000000; // Reset all LEDs to off
             counter <= 0;       // Reset counter
-            blink_count <= 0;  // Reset blink count
             flow_count <= 0;   // Reset flow count
         end else begin
-            // my_flag <= flag;                // Capture the flow effect flag
             case (flag)
                 2'b00: begin
                     led <= 8'b00000000;  // LED off
@@ -63,7 +56,7 @@ module LED(
                     if (counter < BLINK_CNT) begin
                         counter <= counter + 1;
                     end else begin
-                        led <= ~led; // Toggle LED state every 2 million clock cycles
+                        led <= ~led; // Toggle LED state every cycles
                         counter <= 0;
                     end
                 end 
@@ -83,9 +76,7 @@ module LED(
                 default: begin
                     led <= 8'b00000000; // Default case, turn off LEDs
                     counter <= 0;       // Reset counter
-                    // blink_count <= 0;  // Reset blink count
                     flow_count <= 0;   // Reset flow count
-                    // my_flag <= 2'b00;   // Reset internal flag
                 end
             endcase
         end

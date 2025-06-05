@@ -27,14 +27,6 @@ module DeShake(
 
 	output reg shape        //消抖信号
 );
-	
-//例化模块
-//shake shake1(		
-//	.clk   (clk  ),		  
-//	.rst   (rst  ),    
-//	.key   (key  ),      
-//	.shape (shape)  
-//);
  
 	parameter delay = 1_00_000 - 1; //20ms计数，仿真建议50
 	reg [19:0] t20ms;
