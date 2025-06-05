@@ -25,7 +25,8 @@ module Top(
     input rst,
     input [9:0] key_in,         // 密码输入0-9
     input enter,                // 单位密码确认按钮
-    // input change_pwd,           // 更改密码开关
+    input key_up,               // 上按钮
+    input key_down,             // 下按钮
 
     output wire [6:0] seg,           // 数码管显示
     output wire [3:0] an,            // 数码管位选
@@ -56,8 +57,10 @@ module Top(
         .clk(clk),
         .rst(rst),
         .enter(enter),
-        // .change_pwd(change_pwd),
+
         .key_in(key_in),
+        .key_up(key_up),
+        .key_down(key_down),
         // .timeout(timeout_5s),
 
         // .correct(correct),

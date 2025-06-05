@@ -47,51 +47,45 @@ module LED(
             blink_count <= 0;  // Reset blink count
             flow_count <= 0;   // Reset flow count
         end else begin
-            my_flag <= flag;                // Capture the flow effect flag
-            case (my_flag)
-                2'b00: led <= 8'b00000000;  // LED off
-                2'b01: led <= 8'b11111111;  // LED on
+            // my_flag <= flag;                // Capture the flow effect flag
+            case (flag)
+                2'b00: begin
+                    led <= 8'b00000000;  // LED off
+                    counter <= 0;       // Reset counter
+                    flow_count <= 0;   // Reset flow count
+                end
+                2'b01: begin
+                    led <= 8'b11111111;  // LED on
+                    counter <= 0;       // Reset counter
+                    flow_count <= 0;   // Reset flow count
+                end
                 2'b10: begin // LED blink
-                    if (blink_count < 6) begin
-                        if (counter < BLINK_CNT) begin
-                            counter <= counter + 1;
-                        end else begin
-                            led <= ~led; // Toggle LED state every 2 million clock cycles
-                            counter <= 0;
-                            blink_count <= blink_count + 1;
-                        end
+                    if (counter < BLINK_CNT) begin
+                        counter <= counter + 1;
                     end else begin
-                        led <= 8'b00000000; // Turn off LEDs after 3 on/off cycles
-                        counter <= 0;       // Reset counter
-                        blink_count <= 0;   // Reset blink count
-                        my_flag <= 2'b00;   // After 6 toggles, turn off the LED
+                        led <= ~led; // Toggle LED state every 2 million clock cycles
+                        counter <= 0;
                     end
                 end 
                 2'b11: begin // LED flow (not implemented, just an example)
                     if (flow_count == 0) begin
                         led <= 8'b00000001; // Start with the first LED on
-                        flow_count <= flow_count + 1; // Increment flow count
-                    end else if (flow_count < 24) begin
+                        flow_count <= 1;
+                    end else begin
                         if (counter < FLOW_CNT) begin
                             counter <= counter + 1; // Increment counter for flow effect
                         end else begin
                             counter <= 0; // Reset counter after reaching the threshold
                             led <= {led[6:0], led[7]}; // Shift left for flow effect
-                            flow_count <= flow_count + 1; // Increment flow count
                         end
-                    end else begin
-                        led <= 8'b00000000; // Turn off LEDs after completing the flow effect
-                        counter <= 0;       // Reset counter
-                        flow_count <= 0;    // Reset flow count
-                        my_flag <= 2'b00; // After flow effect, turn off the LED
                     end
                 end
                 default: begin
                     led <= 8'b00000000; // Default case, turn off LEDs
                     counter <= 0;       // Reset counter
-                    blink_count <= 0;  // Reset blink count
+                    // blink_count <= 0;  // Reset blink count
                     flow_count <= 0;   // Reset flow count
-                    my_flag <= 2'b00;   // Reset internal flag
+                    // my_flag <= 2'b00;   // Reset internal flag
                 end
             endcase
         end

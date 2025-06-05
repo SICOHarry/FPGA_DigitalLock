@@ -24,8 +24,12 @@ module KeyInput(
     input clk,
     input rst,
     input [9:0] key_in,                 // 密码输入0-9
+    input key_up,               // 上按钮
+    input key_down,             // 下按钮
 
-    output [9:0] shape          // 消抖信号
+    output [9:0] shape,         // 消抖信号
+    output key_up_shape,        // 上按钮消抖信号
+    output key_down_shape       // 下按钮消抖信号
 );
     localparam      CLK_DIV = 4'd10;        // 分频系数 控制数码管刷新频率
     reg [3:0]       clk_cnt = 4'b0;         // 分频计数器，用于降低刷新频率
@@ -46,6 +50,22 @@ module KeyInput(
             drive_clock <= drive_clock;     // 保持时钟信号不变
         end
     end
+
+    DeShake key_up_in(                     // key_up
+        .drive_clock    (drive_clock),
+        .rst            (rst),    
+        .key            (key_up),          //按键信号
+
+        .shape          (key_up_shape)     //消抖信号
+    );
+
+    DeShake key_down_in(                   // key_down
+        .drive_clock    (drive_clock),
+        .rst            (rst),    
+        .key            (key_down),        //按键信号
+
+        .shape          (key_down_shape)   //消抖信号
+    );
 
     DeShake key_in0(                        // key0
         .drive_clock    (drive_clock),
