@@ -2,8 +2,8 @@
 # Vivado v2017.4 (64-bit)
 # SW Build 2086221 on Fri Dec 15 20:55:39 MST 2017
 # IP Build 2085800 on Fri Dec 15 22:25:07 MST 2017
-# Start of session at: Wed Jun  4 16:30:14 2025
-# Process ID: 25796
+# Start of session at: Thu Jun  5 00:51:55 2025
+# Process ID: 31676
 # Current directory: D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1
 # Command line: vivado.exe -log Top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source Top.tcl
 # Log file: D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/Top.vds
@@ -15,35 +15,54 @@ Starting synth_design
 Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
 INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
 INFO: Launching helper process for spawning children vivado processes
-INFO: Helper process launched with PID 19580 
+INFO: Helper process launched with PID 8144 
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 384.438 ; gain = 103.723
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 385.094 ; gain = 104.242
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-638] synthesizing module 'Top' [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Top.v:23]
 INFO: [Synth 8-638] synthesizing module 'Password' [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:23]
 	Parameter CLK_DIV bound to: 4'b1010 
+	Parameter DELAY_CYCLES bound to: 500000000 - type: integer 
 INFO: [Synth 8-638] synthesizing module 'DeShake' [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/DeShake.v:23]
 	Parameter delay bound to: 99999 - type: integer 
 INFO: [Synth 8-256] done synthesizing module 'DeShake' (1#1) [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/DeShake.v:23]
 INFO: [Synth 8-638] synthesizing module 'KeyInput' [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/KeyInput.v:23]
 	Parameter CLK_DIV bound to: 4'b1010 
 INFO: [Synth 8-256] done synthesizing module 'KeyInput' (2#1) [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/KeyInput.v:23]
-WARNING: [Synth 8-4446] all outputs are unconnected for this instance and logic may be removed [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:256]
-INFO: [Synth 8-638] synthesizing module 'ila_0' [D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/.Xil/Vivado-25796-LAPTOP-22IM9O6E/realtime/ila_0_stub.v:6]
-INFO: [Synth 8-256] done synthesizing module 'ila_0' (3#1) [D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/.Xil/Vivado-25796-LAPTOP-22IM9O6E/realtime/ila_0_stub.v:6]
-INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'your_instance_name'. This will prevent further optimization [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:256]
-INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'shake1'. This will prevent further optimization [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:76]
-WARNING: [Synth 8-5788] Register keyshape_down_buf_reg in module Password is has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:164]
-WARNING: [Synth 8-5788] Register entershape_up_buf_reg in module Password is has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:165]
-INFO: [Synth 8-256] done synthesizing module 'Password' (4#1) [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:23]
+INFO: [Synth 8-638] synthesizing module 'LED' [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/LED.v:22]
+	Parameter BLINK_CNT bound to: 312499 - type: integer 
+	Parameter FLOW_CNT bound to: 999999 - type: integer 
+INFO: [Synth 8-226] default block is never used [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/LED.v:51]
+WARNING: [Synth 8-5788] Register my_flag_reg in module LED is has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/LED.v:50]
+INFO: [Synth 8-256] done synthesizing module 'LED' (3#1) [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/LED.v:22]
+INFO: [Synth 8-638] synthesizing module 'delay' [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/delay.v:3]
+INFO: [Synth 8-256] done synthesizing module 'delay' (4#1) [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/delay.v:3]
+WARNING: [Synth 8-4446] all outputs are unconnected for this instance and logic may be removed [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:295]
+INFO: [Synth 8-638] synthesizing module 'ila_0' [D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/.Xil/Vivado-31676-LAPTOP-22IM9O6E/realtime/ila_0_stub.v:6]
+INFO: [Synth 8-256] done synthesizing module 'ila_0' (5#1) [D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/.Xil/Vivado-31676-LAPTOP-22IM9O6E/realtime/ila_0_stub.v:6]
+WARNING: [Synth 8-689] width (1) of port connection 'probe2' does not match port width (4) of module 'ila_0' [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:301]
+WARNING: [Synth 8-689] width (10) of port connection 'probe3' does not match port width (4) of module 'ila_0' [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:302]
+WARNING: [Synth 8-689] width (1) of port connection 'probe4' does not match port width (6) of module 'ila_0' [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:303]
+WARNING: [Synth 8-689] width (8) of port connection 'probe5' does not match port width (7) of module 'ila_0' [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:304]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'your_instance_name'. This will prevent further optimization [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:295]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'led1'. This will prevent further optimization [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:102]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'shake1'. This will prevent further optimization [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:86]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'delay1'. This will prevent further optimization [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:113]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'key_num_input'. This will prevent further optimization [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:94]
+WARNING: [Synth 8-6014] Unused sequential element locked_30min_reg was removed.  [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:165]
+WARNING: [Synth 8-6014] Unused sequential element fail_count_reg was removed.  [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:172]
+WARNING: [Synth 8-5788] Register keyshape_down_buf_reg in module Password is has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:201]
+WARNING: [Synth 8-5788] Register entershape_up_buf_reg in module Password is has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:202]
+INFO: [Synth 8-256] done synthesizing module 'Password' (6#1) [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:23]
 INFO: [Synth 8-638] synthesizing module 'SegScanDisplay' [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/SegScanDisplay.v:23]
 	Parameter CLK_DIV bound to: 4'b1010 
 	Parameter MAX_NUM bound to: 17'b00010011100010000 
 WARNING: [Synth 8-5788] Register current_digit_reg in module SegScanDisplay is has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/SegScanDisplay.v:122]
-INFO: [Synth 8-256] done synthesizing module 'SegScanDisplay' (5#1) [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/SegScanDisplay.v:23]
-INFO: [Synth 8-256] done synthesizing module 'Top' (6#1) [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Top.v:23]
+INFO: [Synth 8-256] done synthesizing module 'SegScanDisplay' (7#1) [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/SegScanDisplay.v:23]
+INFO: [Synth 8-256] done synthesizing module 'Top' (8#1) [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Top.v:23]
+WARNING: [Synth 8-3331] design LED has unconnected port clk
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 435.656 ; gain = 154.941
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 437.617 ; gain = 156.766
 ---------------------------------------------------------------------------------
 
 Report Check Netlist: 
@@ -53,15 +72,15 @@ Report Check Netlist:
 |1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
 +------+------------------+-------+---------+-------+------------------+
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 435.656 ; gain = 154.941
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 437.617 ; gain = 156.766
 ---------------------------------------------------------------------------------
 INFO: [Device 21-403] Loading part xc7a35tcpg236-1
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
-Parsing XDC File [D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/.Xil/Vivado-25796-LAPTOP-22IM9O6E/dcp1/ila_0_in_context.xdc] for cell 'password_inst/your_instance_name'
-Finished Parsing XDC File [D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/.Xil/Vivado-25796-LAPTOP-22IM9O6E/dcp1/ila_0_in_context.xdc] for cell 'password_inst/your_instance_name'
+Parsing XDC File [D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/.Xil/Vivado-31676-LAPTOP-22IM9O6E/dcp1/ila_0_in_context.xdc] for cell 'password_inst/your_instance_name'
+Finished Parsing XDC File [D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/.Xil/Vivado-31676-LAPTOP-22IM9O6E/dcp1/ila_0_in_context.xdc] for cell 'password_inst/your_instance_name'
 Parsing XDC File [D:/FPGA/Digital_Lock/Digital_Lock.srcs/constrs_1/new/master.xdc]
 Finished Parsing XDC File [D:/FPGA/Digital_Lock/Digital_Lock.srcs/constrs_1/new/master.xdc]
 INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [D:/FPGA/Digital_Lock/Digital_Lock.srcs/constrs_1/new/master.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/Top_propImpl.xdc].
@@ -71,44 +90,34 @@ Completed Processing XDC Constraints
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 761.090 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 763.602 ; gain = 0.000
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 761.090 ; gain = 480.375
+Finished Constraint Validation : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 763.602 ; gain = 482.750
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a35tcpg236-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 761.090 ; gain = 480.375
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 763.602 ; gain = 482.750
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 Applied set_property DONT_TOUCH = true for password_inst/your_instance_name. (constraint file  auto generated constraint, line ).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 761.090 ; gain = 480.375
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 763.602 ; gain = 482.750
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-5544] ROM "drive_clock" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
-INFO: [Synth 8-802] inferred FSM for state register 'index_reg' in module 'Password'
+INFO: [Synth 8-5546] ROM "counter" won't be mapped to RAM because it is too sparse
+WARNING: [Synth 8-6014] Unused sequential element counter_reg was removed.  [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/delay.v:15]
 INFO: [Synth 8-5544] ROM "drive_clock" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
-INFO: [Synth 8-5544] ROM "index" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
-INFO: [Synth 8-5544] ROM "input_buf" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
-INFO: [Synth 8-5544] ROM "input_buf" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
-INFO: [Synth 8-5544] ROM "input_buf" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
-INFO: [Synth 8-5544] ROM "input_buf" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5546] ROM "digit_now" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "led_flag" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5544] ROM "led_blink_cnt" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
 INFO: [Synth 8-802] inferred FSM for state register 'an_reg' in module 'SegScanDisplay'
 INFO: [Synth 8-5544] ROM "drive_clock" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
 INFO: [Synth 8-5544] ROM "an" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
----------------------------------------------------------------------------------------------------
-                   State |                     New Encoding |                Previous Encoding 
----------------------------------------------------------------------------------------------------
-                 iSTATE2 |                             0001 |                              000
-                 iSTATE1 |                             0010 |                              001
-                 iSTATE0 |                             0100 |                              010
-                  iSTATE |                             1000 |                              011
----------------------------------------------------------------------------------------------------
-INFO: [Synth 8-3354] encoded FSM with state register 'index_reg' using encoding 'one-hot' in module 'Password'
 ---------------------------------------------------------------------------------------------------
                    State |                     New Encoding |                Previous Encoding 
 ---------------------------------------------------------------------------------------------------
@@ -121,7 +130,7 @@ INFO: [Synth 8-3354] encoded FSM with state register 'index_reg' using encoding 
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'an_reg' using encoding 'sequential' in module 'SegScanDisplay'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 761.090 ; gain = 480.375
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:11 . Memory (MB): peak = 763.602 ; gain = 482.750
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -134,26 +143,48 @@ Start RTL Component Statistics
 ---------------------------------------------------------------------------------
 Detailed RTL Component Info : 
 +---Adders : 
+	   2 Input     23 Bit       Adders := 1     
+	   2 Input     21 Bit       Adders := 1     
 	   2 Input     17 Bit       Adders := 11    
 	   2 Input     14 Bit       Adders := 1     
+	   2 Input      5 Bit       Adders := 1     
 	   2 Input      4 Bit       Adders := 3     
+	   2 Input      3 Bit       Adders := 1     
 +---Registers : 
+	               23 Bit    Registers := 1     
+	               21 Bit    Registers := 1     
 	               20 Bit    Registers := 11    
 	               17 Bit    Registers := 1     
 	               16 Bit    Registers := 1     
 	               10 Bit    Registers := 2     
+	                8 Bit    Registers := 1     
+	                6 Bit    Registers := 1     
 	                4 Bit    Registers := 13    
-	                1 Bit    Registers := 28    
+	                3 Bit    Registers := 2     
+	                2 Bit    Registers := 2     
+	                1 Bit    Registers := 30    
 +---Muxes : 
+	   2 Input     23 Bit        Muxes := 1     
+	   4 Input     21 Bit        Muxes := 1     
+	   2 Input     21 Bit        Muxes := 4     
 	   2 Input     17 Bit        Muxes := 22    
 	   2 Input     14 Bit        Muxes := 1     
-	   2 Input      4 Bit        Muxes := 3     
+	   2 Input      8 Bit        Muxes := 3     
+	   4 Input      8 Bit        Muxes := 1     
+	   2 Input      5 Bit        Muxes := 2     
+	   2 Input      4 Bit        Muxes := 6     
 	  12 Input      4 Bit        Muxes := 1     
-	   3 Input      4 Bit        Muxes := 1     
 	   5 Input      4 Bit        Muxes := 2     
+	   2 Input      3 Bit        Muxes := 1     
+	   7 Input      3 Bit        Muxes := 1     
 	   5 Input      3 Bit        Muxes := 1     
-	   2 Input      1 Bit        Muxes := 7     
-	   4 Input      1 Bit        Muxes := 1     
+	   2 Input      2 Bit        Muxes := 3     
+	   4 Input      2 Bit        Muxes := 2     
+	   2 Input      1 Bit        Muxes := 31    
+	   4 Input      1 Bit        Muxes := 3     
+	   5 Input      1 Bit        Muxes := 1     
+	   6 Input      1 Bit        Muxes := 5     
+	  12 Input      1 Bit        Muxes := 1     
 ---------------------------------------------------------------------------------
 Finished RTL Component Statistics 
 ---------------------------------------------------------------------------------
@@ -180,20 +211,57 @@ Detailed RTL Component Info :
 +---Muxes : 
 	   2 Input      4 Bit        Muxes := 1     
 	   2 Input      1 Bit        Muxes := 1     
+Module LED 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     21 Bit       Adders := 1     
+	   2 Input      5 Bit       Adders := 1     
+	   2 Input      3 Bit       Adders := 1     
++---Registers : 
+	               21 Bit    Registers := 1     
+	                8 Bit    Registers := 1     
+	                6 Bit    Registers := 1     
+	                3 Bit    Registers := 1     
+	                2 Bit    Registers := 1     
++---Muxes : 
+	   4 Input     21 Bit        Muxes := 1     
+	   2 Input     21 Bit        Muxes := 4     
+	   2 Input      8 Bit        Muxes := 3     
+	   4 Input      8 Bit        Muxes := 1     
+	   2 Input      5 Bit        Muxes := 2     
+	   2 Input      3 Bit        Muxes := 1     
+	   2 Input      2 Bit        Muxes := 3     
+	   4 Input      2 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 3     
+	   4 Input      1 Bit        Muxes := 3     
+	   5 Input      1 Bit        Muxes := 1     
+Module delay 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
 Module Password 
 Detailed RTL Component Info : 
 +---Adders : 
+	   2 Input     23 Bit       Adders := 1     
 	   2 Input      4 Bit       Adders := 1     
 +---Registers : 
+	               23 Bit    Registers := 1     
 	               10 Bit    Registers := 2     
 	                4 Bit    Registers := 10    
-	                1 Bit    Registers := 3     
+	                3 Bit    Registers := 1     
+	                2 Bit    Registers := 1     
+	                1 Bit    Registers := 4     
 +---Muxes : 
-	   2 Input      4 Bit        Muxes := 1     
+	   2 Input     23 Bit        Muxes := 1     
+	   2 Input      4 Bit        Muxes := 4     
 	  12 Input      4 Bit        Muxes := 1     
-	   3 Input      4 Bit        Muxes := 1     
-	   2 Input      1 Bit        Muxes := 5     
-	   4 Input      1 Bit        Muxes := 1     
+	   7 Input      3 Bit        Muxes := 1     
+	   4 Input      2 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 25    
+	   6 Input      1 Bit        Muxes := 5     
+	  12 Input      1 Bit        Muxes := 1     
 Module SegScanDisplay 
 Detailed RTL Component Info : 
 +---Adders : 
@@ -225,47 +293,55 @@ Finished Part Resource Summary
 ---------------------------------------------------------------------------------
 Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
+WARNING: [Synth 8-6014] Unused sequential element counter_reg was removed.  [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/delay.v:15]
+INFO: [Synth 8-5546] ROM "digit_now" won't be mapped to RAM because it is too sparse
+WARNING: [Synth 8-6014] Unused sequential element led_blink_cnt_reg was removed.  [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:169]
+WARNING: [Synth 8-3331] design LED has unconnected port clk
 INFO: [Synth 8-3886] merging instance 'display_inst/cnt_1ms_reg[14]' (FDC) to 'display_inst/cnt_1ms_reg[16]'
 INFO: [Synth 8-3886] merging instance 'display_inst/cnt_1ms_reg[16]' (FDC) to 'display_inst/cnt_1ms_reg[15]'
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (\display_inst/cnt_1ms_reg[15] )
 WARNING: [Synth 8-3332] Sequential element (display_inst/cnt_1ms_reg[15]) is unused and will be removed from module Top.
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (password_inst/\index_reg[2] )
+WARNING: [Synth 8-3332] Sequential element (index_reg[2]) is unused and will be removed from module Password.
+INFO: [Synth 8-3886] merging instance 'password_inst/shake1/t20ms_reg[17]' (FDC) to 'password_inst/shake1/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/shake1/t20ms_reg[19]' (FDC) to 'password_inst/shake1/t20ms_reg[18]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (password_inst/shake1/\t20ms_reg[18] )
+WARNING: [Synth 8-3332] Sequential element (t20ms_reg[18]) is unused and will be removed from module DeShake.
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in0/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in0/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in0/t20ms_reg[18]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in1/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in1/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in1/t20ms_reg[18]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in2/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in2/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in2/t20ms_reg[18]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in3/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in3/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in3/t20ms_reg[18]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in4/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in4/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in4/t20ms_reg[18]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in5/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in5/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in5/t20ms_reg[18]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in6/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in6/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in6/t20ms_reg[18]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in7/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in7/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
+INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in7/t20ms_reg[18]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
 INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in8/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
 INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in8/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
 INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in8/t20ms_reg[18]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
 INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in9/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[19]'
 INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in9/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in9/t20ms_reg[18]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in9/t20ms_reg[18]' (FDC) to 'password_inst/key_num_input/key_in7/t20ms_reg[19]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in7/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in7/t20ms_reg[19]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in7/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in7/t20ms_reg[18]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in7/t20ms_reg[18]' (FDC) to 'password_inst/key_num_input/key_in6/t20ms_reg[19]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in6/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in6/t20ms_reg[19]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in6/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in6/t20ms_reg[18]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in6/t20ms_reg[18]' (FDC) to 'password_inst/key_num_input/key_in5/t20ms_reg[19]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in5/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in5/t20ms_reg[19]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in5/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in5/t20ms_reg[18]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in5/t20ms_reg[18]' (FDC) to 'password_inst/key_num_input/key_in4/t20ms_reg[19]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in4/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in4/t20ms_reg[19]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in4/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in4/t20ms_reg[18]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in4/t20ms_reg[18]' (FDC) to 'password_inst/key_num_input/key_in3/t20ms_reg[19]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in3/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in3/t20ms_reg[19]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in3/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in3/t20ms_reg[18]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in3/t20ms_reg[18]' (FDC) to 'password_inst/key_num_input/key_in2/t20ms_reg[19]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in2/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in2/t20ms_reg[19]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in2/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in2/t20ms_reg[18]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in2/t20ms_reg[18]' (FDC) to 'password_inst/key_num_input/key_in1/t20ms_reg[19]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in1/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in1/t20ms_reg[19]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in1/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in1/t20ms_reg[18]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in1/t20ms_reg[18]' (FDC) to 'password_inst/key_num_input/key_in0/t20ms_reg[19]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in0/t20ms_reg[17]' (FDC) to 'password_inst/key_num_input/key_in0/t20ms_reg[19]'
-INFO: [Synth 8-3886] merging instance 'password_inst/key_num_input/key_in0/t20ms_reg[19]' (FDC) to 'password_inst/key_num_input/key_in0/t20ms_reg[18]'
-INFO: [Synth 8-3333] propagating constant 0 across sequential element (password_inst/\key_num_input/key_in0/t20ms_reg[18] )
-WARNING: [Synth 8-3332] Sequential element (key_num_input/key_in0/t20ms_reg[18]) is unused and will be removed from module Password.
-INFO: [Synth 8-3886] merging instance 'password_inst/shake1/t20ms_reg[17]' (FDC) to 'password_inst/shake1/t20ms_reg[19]'
-INFO: [Synth 8-3886] merging instance 'password_inst/shake1/t20ms_reg[19]' (FDC) to 'password_inst/shake1/t20ms_reg[18]'
-INFO: [Synth 8-3333] propagating constant 0 across sequential element (password_inst/shake1/\t20ms_reg[18] )
-WARNING: [Synth 8-3332] Sequential element (t20ms_reg[18]) is unused and will be removed from module DeShake.
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (password_inst/key_num_input/\key_in9/t20ms_reg[18] )
+WARNING: [Synth 8-3332] Sequential element (key_in9/t20ms_reg[18]) is unused and will be removed from module KeyInput.
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (password_inst/led1/\flow_count_reg[5] )
+WARNING: [Synth 8-3332] Sequential element (flow_count_reg[5]) is unused and will be removed from module LED.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 761.090 ; gain = 480.375
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:10 ; elapsed = 00:00:12 . Memory (MB): peak = 763.602 ; gain = 482.750
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -277,13 +353,13 @@ Report RTL Partitions:
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:13 ; elapsed = 00:00:15 . Memory (MB): peak = 761.090 ; gain = 480.375
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:13 ; elapsed = 00:00:15 . Memory (MB): peak = 763.602 ; gain = 482.750
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:13 ; elapsed = 00:00:15 . Memory (MB): peak = 761.090 ; gain = 480.375
+Finished Timing Optimization : Time (s): cpu = 00:00:13 ; elapsed = 00:00:15 . Memory (MB): peak = 763.602 ; gain = 482.750
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -295,7 +371,7 @@ Report RTL Partitions:
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:13 ; elapsed = 00:00:15 . Memory (MB): peak = 782.680 ; gain = 501.965
+Finished Technology Mapping : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 783.137 ; gain = 502.285
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -318,9 +394,9 @@ Start Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
-WARNING: [Synth 8-5396] Clock pin C has keep related attribute (keep/mark_debug/dont_touch) which could create extra logic on its net [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:128]
+WARNING: [Synth 8-5396] Clock pin C has keep related attribute (keep/mark_debug/dont_touch) which could create extra logic on its net [D:/FPGA/Digital_Lock/Digital_Lock.srcs/sources_1/new/Password.v:169]
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 782.680 ; gain = 501.965
+Finished IO Insertion : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 783.137 ; gain = 502.285
 ---------------------------------------------------------------------------------
 
 Report Check Netlist: 
@@ -333,7 +409,7 @@ Report Check Netlist:
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 782.680 ; gain = 501.965
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 783.137 ; gain = 502.285
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -345,25 +421,25 @@ Report RTL Partitions:
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 782.680 ; gain = 501.965
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 783.137 ; gain = 502.285
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 782.680 ; gain = 501.965
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 783.137 ; gain = 502.285
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 782.680 ; gain = 501.965
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 783.137 ; gain = 502.285
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 782.680 ; gain = 501.965
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 783.137 ; gain = 502.285
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -382,48 +458,50 @@ Report Cell Usage:
 +------+-------+------+
 |1     |ila_0  |     1|
 |2     |BUFG   |     3|
-|3     |CARRY4 |    48|
-|4     |LUT1   |     9|
-|5     |LUT2   |    45|
-|6     |LUT3   |    12|
-|7     |LUT4   |    31|
-|8     |LUT5   |    41|
-|9     |LUT6   |   258|
-|10    |FDCE   |   269|
+|3     |CARRY4 |    71|
+|4     |LUT1   |    11|
+|5     |LUT2   |   101|
+|6     |LUT3   |    25|
+|7     |LUT4   |    74|
+|8     |LUT5   |    50|
+|9     |LUT6   |   308|
+|10    |FDCE   |   363|
 |11    |FDPE   |    40|
-|12    |FDRE   |    22|
+|12    |FDRE   |    24|
 |13    |IBUF   |    13|
-|14    |OBUF   |    11|
+|14    |OBUF   |    19|
 +------+-------+------+
 
 Report Instance Areas: 
 +------+------------------+---------------+------+
 |      |Instance          |Module         |Cells |
 +------+------------------+---------------+------+
-|1     |top               |               |   802|
-|2     |  password_inst   |Password       |   675|
+|1     |top               |               |  1102|
+|2     |  password_inst   |Password       |   967|
 |3     |    shake1        |DeShake        |    50|
-|4     |    key_num_input |KeyInput       |   546|
-|5     |      key_in0     |DeShake__11    |    51|
-|6     |      key_in1     |DeShake_0      |    51|
-|7     |      key_in2     |DeShake_1      |    52|
-|8     |      key_in3     |DeShake_2      |    51|
-|9     |      key_in4     |DeShake_3      |    64|
-|10    |      key_in5     |DeShake_4      |    52|
-|11    |      key_in6     |DeShake_5      |    53|
-|12    |      key_in7     |DeShake_6      |    53|
-|13    |      key_in8     |DeShake_7      |    53|
-|14    |      key_in9     |DeShake_8      |    55|
-|15    |  display_inst    |SegScanDisplay |   101|
+|4     |    key_num_input |KeyInput       |   503|
+|5     |      key_in0     |DeShake__11    |    49|
+|6     |      key_in1     |DeShake_0      |    49|
+|7     |      key_in2     |DeShake_1      |    49|
+|8     |      key_in3     |DeShake_2      |    49|
+|9     |      key_in4     |DeShake_3      |    49|
+|10    |      key_in5     |DeShake_4      |    49|
+|11    |      key_in6     |DeShake_5      |    49|
+|12    |      key_in7     |DeShake_6      |    49|
+|13    |      key_in8     |DeShake_7      |    50|
+|14    |      key_in9     |DeShake_8      |    49|
+|15    |    led1          |LED            |   109|
+|16    |    delay1        |delay          |   112|
+|17    |  display_inst    |SegScanDisplay |   101|
 +------+------------------+---------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 782.680 ; gain = 501.965
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 783.137 ; gain = 502.285
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 4 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:08 ; elapsed = 00:00:12 . Memory (MB): peak = 782.680 ; gain = 176.531
-Synthesis Optimization Complete : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 782.680 ; gain = 501.965
+Synthesis finished with 0 errors, 0 critical warnings and 10 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:08 ; elapsed = 00:00:12 . Memory (MB): peak = 783.137 ; gain = 176.301
+Synthesis Optimization Complete : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 783.137 ; gain = 502.285
 INFO: [Project 1-571] Translating synthesized netlist
-INFO: [Netlist 29-17] Analyzing 61 Unisim elements for replacement
+INFO: [Netlist 29-17] Analyzing 84 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
@@ -431,12 +509,12 @@ INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
 INFO: [Common 17-83] Releasing license: Synthesis
-75 Infos, 8 Warnings, 0 Critical Warnings and 0 Errors encountered.
+83 Infos, 22 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:16 ; elapsed = 00:00:18 . Memory (MB): peak = 782.680 ; gain = 502.660
+synth_design: Time (s): cpu = 00:00:16 ; elapsed = 00:00:19 . Memory (MB): peak = 783.137 ; gain = 502.984
 INFO: [Common 17-600] The following parameters have non-default value.
-tcl.collectionResultDisplayLimit, general.maxThreads
+tcl.collectionResultDisplayLimit
 INFO: [Common 17-1381] The checkpoint 'D:/FPGA/Digital_Lock/Digital_Lock.runs/synth_1/Top.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file Top_utilization_synth.rpt -pb Top_utilization_synth.pb
-report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.013 . Memory (MB): peak = 782.680 ; gain = 0.000
-INFO: [Common 17-206] Exiting Vivado at Wed Jun  4 16:30:37 2025...
+report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.013 . Memory (MB): peak = 783.137 ; gain = 0.000
+INFO: [Common 17-206] Exiting Vivado at Thu Jun  5 00:52:19 2025...

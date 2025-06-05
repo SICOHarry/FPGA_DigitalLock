@@ -28,8 +28,10 @@ module Top(
     // input change_pwd,           // 更改密码开关
 
     output wire [6:0] seg,           // 数码管显示
-    output wire [3:0] an            // 数码管位选
+    output wire [3:0] an,            // 数码管位选
     // output lock_system          // 系统锁定标志
+
+    output wire [7:0] led          // LED指示灯
 );
     // 内部信号定义
     // wire timeout_5s;            // 每位的5s超时标志
@@ -62,11 +64,12 @@ module Top(
         .digit0(digit0),
         .digit1(digit1),
         .digit2(digit2),
-        .digit3(digit3)
+        .digit3(digit3),
         // .input_done(input_done),
         // .lock_system(lock_system)
+        .led(led)
     );
-
+    
     // 实例化数码管显示模块
     SegScanDisplay display_inst (
         .clk(clk),

@@ -32,9 +32,11 @@ module Password(
     output reg [3:0] digit0,        // 输出密码
     output reg [3:0] digit1,
     output reg [3:0] digit2,
-    output reg [3:0] digit3
+    output reg [3:0] digit3,
     // output reg input_done,          // 输入完成标志
     // output reg lock_system          // 系统锁定标志
+
+    output wire [7:0] led           // LED状态指示
 );
     localparam      CLK_DIV = 4'd10;        // 分频系数 控制数码管刷新频率
     reg [3:0]       clk_cnt = 4'b0;         // 分频计数器，用于降低刷新频率
@@ -47,16 +49,24 @@ module Password(
     reg [9:0]       keyshape_up_buf;        // 按键输入缓冲
     reg [9:0]       keyshape_down_buf;      // 按键输入缓冲
 
+    reg [1:0]       led_flag;               // LED状态标志
+    reg [22:0]      led_blink_cnt;          // LED闪烁计数器
+
     reg [3:0]       stored_pwd [3:0];       // 储存密码 默认1234
-    reg [3:0]       input_buf [3:0];      // 输入密码
+    reg [3:0]       input_buf [3:0];        // 输入密码
     reg [2:0]       index;                  // 当前位数0-3
     reg [3:0]       digit_now;              // 当前位数的二进制存储
 
-    reg [0:0]       locked;                 // 系统锁定标志
-    // reg [2:0] fail_count;           // 失败次数计数
+    reg [0:0]       opened;                 // 开启标志
+    reg [0:0]       locked_30min;           // 系统锁定30min标志
+    reg [2:0]       fail_count;             // 失败次数计数
     // reg [31:0] lock_timer;          // 锁定计时器30min计数
     // reg start_5s;                   // 5s定时器启动标志
 
+    reg [0:0]       start_5s_flag;                  // 5s定时器启动标志
+    parameter       DELAY_CYCLES = 32'd500_000_000; // 延时周期数（可配置） 5s
+    wire            delay_finish_flag; // 延时结束标志
+    
     always @(posedge clk or negedge rst) begin // 分频计数器 5MHz
         if (!rst) begin
             clk_cnt <= 4'b0;
@@ -89,13 +99,34 @@ module Password(
         .shape          (keyshape)          // 消抖信号
     );
 
+    LED led1(
+        .clk            (clk),              // 100MHz clock
+        .drive_clock    (drive_clock),      // 5MHz clock
+        .rst            (rst),
+        .flag           (led_flag),         //0  : LED off
+                                            //1  : LED on
+                                            //2  : LED blink(false)
+                                            //3  : LED Flow(true)
+        .led            (led)
+    );
+
+    delay delay1(
+        .clk            (clk),              // 100MHz clock
+        .reset          (rst),              // 异步复位
+        .start          (start_5s_flag),    // 启动延时
+        .delay_cycles   (DELAY_CYCLES),     // 延时周期数（可配置） 5s
+        .flag           (delay_finish_flag) // 输出的 flag 信号
+    );
+
+
     initial begin                           // 默认密码1234
-        stored_pwd[3] = 4'd1;
-        stored_pwd[2] = 4'd2;
-        stored_pwd[1] = 4'd3;
+        stored_pwd[3] = 4'd0;
+        stored_pwd[2] = 4'd5;
+        stored_pwd[1] = 4'd1;
         stored_pwd[0] = 4'd4;
 
-        locked = 0;                         // 锁定
+        locked_30min = 0;                         // 30min未锁定
+        opened = 0;                                 // 锁定
     end
 
     always @(posedge drive_clock or negedge rst) begin                      // 按键上升沿激活
@@ -131,8 +162,14 @@ module Password(
             input_buf[2] <= 4'd15;
             input_buf[3] <= 4'd15;
 
-            locked <= 0;                // 系统锁定
-            // fail_count <= 0;        // 失败次数0
+            locked_30min <= 0;          // 30min锁定标志清零
+            opened <= 0;                  // 锁定
+
+            led_flag <= 2'b01;      // LED状态常亮 代表锁定
+            led_blink_cnt <= 0;    // LED闪烁计数器清零
+
+            start_5s_flag <= 0;         // 5s定时器启动标志清零
+            fail_count <= 0;        // 失败次数0
 
             // start_5s <= 1;          // 5s定时器启动
             // lock_timer <= 0;        // 30min锁定倒计时0
@@ -144,9 +181,9 @@ module Password(
             // end else begin             // 密码输入模式
             //     input_done <= 0;       // 输入未完成标志清零
             // end
-            // else if (locked) begin              // 错误次数过多被锁定30min
+            // else if (locked_30min) begin              // 错误次数过多被锁定30min
             //     if (lock_timer >= 900_000_000) begin // 30分钟到（50MHz）
-            //         locked <= 0;
+            //         locked_30min <= 0;
             //         fail_count <= 0;
             //         lock_timer <= 0;
             //     end else begin
@@ -163,79 +200,81 @@ module Password(
             // end
             keyshape_down_buf <= keyshape; // 更新按键缓冲
             entershape_up_buf <= entershape;   // 更新按键缓冲
-            if ((~keyshape & keyshape_down_buf) && keyshape == 0'b0000000000) begin // 检测哪个按键是下降沿 && 防爆
-                case (index)
-                    3: begin
-                        input_buf[0] <= digit_now; // 输入当前位数
-                        index <= 0;         // 输入位数清零
-                    end
-                    2: begin 
-                        input_buf[1] <= digit_now;
-                        index <= index + 1; // 输入位数+1
-                    end
-                    1: begin 
-                        input_buf[2] <= digit_now;
-                        index <= index + 1; // 输入位数+1
-                    end
-                    0: begin 
-                        input_buf[3] <= digit_now;
-                        index <= index + 1; // 输入位数+1
-                    end
-                    default: ; // 不处理其他情况
-                endcase
+
+            if (opened) begin                                                               // 已经解锁
+                input_buf[0] <= 4'd6; // 显示6
+                input_buf[1] <= 4'd6;
+                input_buf[2] <= 4'd6;
+                input_buf[3] <= 4'd6;
+                led_flag <= 2'b11;  // LED流动效果
             end
-            else if (entershape && ~entershape_up_buf) begin // 检测回车键按下
-                if (~locked) begin
-                    if (stored_pwd[0] == input_buf[0] && 
-                        stored_pwd[1] == input_buf[1] && 
-                        stored_pwd[2] == input_buf[2] && 
-                        stored_pwd[3] == input_buf[3]) begin
-                        locked <= 1;        // 密码正确，解锁
-                        input_buf[0] <= 4'd6; // 显示6
-                        input_buf[1] <= 4'd6;
-                        input_buf[2] <= 4'd6;
-                        input_buf[3] <= 4'd6;
-                    end
-                    else begin
-                        locked <= 1;        // 密码错误，保持锁定
-                        input_buf[0] <= 4'd12; // 显示H
-                        input_buf[1] <= 4'd12;
-                        input_buf[2] <= 4'd12;
-                        input_buf[3] <= 4'd12;
-                        // fail_count <= fail_count + 1; // 错误次数+1
-                        // if (fail_count >= 4) begin
-                        //     locked <= 1;    // 锁定30分钟
-                        // end
-                    end
+            else if (led_flag == 2'b10) begin                                               // 锁定 LED闪烁1s
+                led_blink_cnt <= led_blink_cnt + 1; // LED闪烁计数器加1
+                if (led_blink_cnt == (23'd5_000_000 - 1)) begin
+                    led_flag <= 2'b01; // LED闪烁结束，常亮
+                    led_blink_cnt <= 0; // 重置计数器
                 end
             end
+            else if (~start_5s_flag) begin                                                  // 锁定 LED非闪 开始延时
+                start_5s_flag <= 1; // 启动5s定时器
+                // LED 五秒倒计时启动
+            end 
+            else if (~delay_finish_flag) begin                                              // 锁定 LED非闪 延时5s结束 未输入密码
+                opened <= 0; // 未及时输入密码 锁定
+                index <= 0; // 输入位数清零
+                input_buf[0] <= 4'd15; // 输入清空
+                input_buf[1] <= 4'd15;
+                input_buf[2] <= 4'd15;
+                input_buf[3] <= 4'd15;
+                start_5s_flag <= 0;  // 停止5s定时器
+                led_flag <= 2'b01;      // LED状态常亮 代表锁定
+            end
+            else if ((~keyshape & keyshape_down_buf) && keyshape == 0'b0000000000) begin    // 锁定 LED非闪 延时5s中 检测哪个按键是下降沿 && 防爆
+                    case (index)
+                        3: begin
+                            input_buf[0] <= digit_now; // 输入当前位数
+                            index <= 0;         // 输入位数清零
+                        end
+                        2: begin 
+                            input_buf[1] <= digit_now;
+                            index <= index + 1; // 输入位数+1
+                        end
+                        1: begin 
+                            input_buf[2] <= digit_now;
+                            index <= index + 1; // 输入位数+1
+                        end
+                        0: begin 
+                            input_buf[3] <= digit_now;
+                            index <= index + 1; // 输入位数+1
+                        end
+                        default: ; // 不处理其他情况
+                    endcase
+            end
+            else if (entershape && ~entershape_up_buf) begin                                // 锁定 LED非闪 延时5s中 检测回车键上升沿
+                if (stored_pwd[0] == input_buf[0] && 
+                    stored_pwd[1] == input_buf[1] && 
+                    stored_pwd[2] == input_buf[2] && 
+                    stored_pwd[3] == input_buf[3]) begin                                    // 锁定 LED非闪 延时5s中 回车上升 密码正确
 
-                // input_done <= 1;
-                // if (change_pwd) begin
-                //     stored_pwd[0] <= input_buf[0];
-                //     stored_pwd[1] <= input_buf[1];
-                //     stored_pwd[2] <= input_buf[2];
-                //     stored_pwd[3] <= input_buf[3];
-                //     correct <= 1;
-                // end
-                // else begin
-                    // if ((stored_pwd[0] == input_buf[0]) &&
-                    //     (stored_pwd[1] == input_buf[1]) &&
-                    //     (stored_pwd[2] == input_buf[2]) &&
-                    //     (stored_pwd[3] == input_buf[3])) begin
-                    //     correct <= 1;                   // 密码正确
-                    //     fail_count <= 0;
-                    // end
-                    // else begin
-                        // correct <= 0;                   // 密码错误
-                        // fail_count <= fail_count + 1;   // 错误次数+1
-                        // if (fail_count >= 4)            // 错误次数超过4次
-                            // locked <= 1;
-                    // end
-                // end
-                // start_5s <= 0;          // 停止5s定时器
+                    opened <= 1;         // 密码正确，解锁
+                    start_5s_flag <= 0; // 停止5s定时器
+                end
+                else begin                                                                  // 锁定 LED非闪 延时5s中 回车上升 密码错误
+                    opened <= 0;         // 密码错误，锁定
+                    start_5s_flag <= 0; // 停止5s定时器
+                    
+                    index <= 0;         // 输入位数清零
+                    input_buf[0] <= 4'd15; // 显示- 清空
+                    input_buf[1] <= 4'd15;
+                    input_buf[2] <= 4'd15;
+                    input_buf[3] <= 4'd15;
+
+                    led_flag <= 2'b10;  // LED闪烁效果
+                    
+                    fail_count <= fail_count + 1; // 错误次数+1
+                end
+            end
         end
-        // lock_system <= locked;
     end
 
     always @(posedge drive_clock or posedge rst) begin                        // 输出当前值
@@ -258,11 +297,11 @@ ila_0 your_instance_name (
 
 
 	.probe0(drive_clock), // input wire [0:0]  probe0  
-	.probe1(entershape), // input wire [0:0]  probe1 
-	.probe2(digit_now), // input wire [3:0]  probe2 
-	.probe3(digit0), // input wire [3:0]  probe3 
-	.probe4(digit1), // input wire [3:0]  probe4 
-	.probe5(digit2) // input wire [3:0]  probe5
+	.probe1(start_5s_flag), // input wire [0:0]  probe1 
+	.probe2(delay_finish_flag), // input wire [3:0]  probe2 
+	.probe3(keyshape), // input wire [3:0]  probe3 
+	.probe4(entershape), // input wire [5:0]  probe4 
+	.probe5(led) // input wire [6:0]  probe5
 );
 
 endmodule
